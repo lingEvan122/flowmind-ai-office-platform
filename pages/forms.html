@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据填报 · 智流 FlowMind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='1.7'/%3E%3Ccircle cx='17' cy='7' r='1.7'/%3E%3Ccircle cx='12' cy='17' r='1.7'/%3E%3Cpath d='M8.7 7h6.6M8 8.6l3 6.8M16 8.6l-3 6.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="../assets/js/theme-init.js?v=20261208e"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/pages/workspace.css?v=20261209a" />
+  <link rel="stylesheet" href="../assets/css/pages/forms.css?v=20261208e" />
+</head>
+<body data-shell="app" data-page="forms" data-root="../">
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <div class="main">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">数据填报</h1>
+            <p class="page-subtitle">在线表格填报、批量导入与自动校验，数据实时汇总并同步至业务系统。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" type="button" id="importBtn">
+              <span data-icon="upload" data-icon-size="16"></span>批量导入
+            </button>
+            <button class="btn btn-primary" type="button" id="submitTopBtn">
+              <span data-icon="check" data-icon-size="16"></span>提交填报
+            </button>
+          </div>
+        </header>
+
+        <section class="stat-strip">
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-warning"><span data-icon="clipboard" data-icon-size="18"></span></span>
+            <div class="stat-tile-body">
+              <div class="stat-tile-label">待填报</div>
+              <div class="stat-tile-value" id="statTodo">3<small>项</small></div>
+              <div class="stat-tile-foot">2 项将于本周截止</div>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-brand"><span data-icon="file-text" data-icon-size="18"></span></span>
+            <div class="stat-tile-body">
+              <div class="stat-tile-label">本周提交</div>
+              <div class="stat-tile-value" id="statWeek">28<small>份</small></div>
+              <div class="stat-tile-foot">较上周 +6 份</div>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-success"><span data-icon="check-circle" data-icon-size="18"></span></span>
+            <div class="stat-tile-body">
+              <div class="stat-tile-label">校验通过率</div>
+              <div class="stat-tile-value">96.4<small>%</small></div>
+              <div class="stat-tile-foot">自动校验 1,284 次</div>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-violet"><span data-icon="table" data-icon-size="18"></span></span>
+            <div class="stat-tile-body">
+              <div class="stat-tile-label">模板</div>
+              <div class="stat-tile-value">14<small>个</small></div>
+              <div class="stat-tile-foot">覆盖 9 个业务部门</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="page-toolbar">
+          <div class="tabs" id="formTabs">
+            <button class="tab is-active" type="button" data-view="fill">我的填报 <span class="count" id="fillCount">5</span></button>
+            <button class="tab" type="button" data-view="template">模板库 <span class="count">4</span></button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <span class="toolbar-count" id="formCount">共 5 个部门</span>
+        </div>
+
+        <section id="fillView">
+          <div class="card fm-task">
+            <span class="fm-task-ico"><span data-icon="clipboard" data-icon-size="20"></span></span>
+            <div class="fm-task-main">
+              <div class="fm-task-title">
+                2027 年人力编制填报
+                <span class="badge badge-warning" id="taskStatus">待填报</span>
+              </div>
+              <div class="fm-task-meta" id="taskMeta">
+                <span><span data-icon="calendar" data-icon-size="13"></span>截止 12-12 18:00</span>
+                <span><span data-icon="users" data-icon-size="13"></span>3/5 部门已提交</span>
+                <span><span data-icon="check-circle" data-icon-size="13"></span>自动校验已开启</span>
+              </div>
+            </div>
+            <div class="fm-task-progress">
+              <div class="fm-task-progress-label"><span>部门提交进度</span><span id="taskProgressText">60%</span></div>
+              <div class="progress"><div class="progress-bar" id="taskProgress" style="width:60%"></div></div>
+            </div>
+          </div>
+
+          <section class="card fm-table-card">
+            <div class="fm-table-head">
+              <div class="fm-table-title">部门编制明细 <span class="text-xs muted-2">数据仅用于演示环境</span></div>
+              <button class="btn btn-secondary btn-sm" type="button" id="addRowBtn">
+                <span data-icon="plus" data-icon-size="14"></span>新增行
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table fm-table">
+                <thead>
+                  <tr>
+                    <th style="width:190px">部门</th>
+                    <th style="width:100px">编制数</th>
+                    <th style="width:100px">在职数</th>
+                    <th style="width:100px">新增编制</th>
+                    <th style="width:130px">预算（万元）</th>
+                    <th>备注</th>
+                  </tr>
+                </thead>
+                <tbody id="formRowsBody"></tbody>
+                <tfoot>
+                  <tr>
+                    <td>合计</td>
+                    <td class="sum-value" id="sumPlan">—</td>
+                    <td></td>
+                    <td></td>
+                    <td class="sum-value" id="sumBudget">—</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="fm-foot">
+              <div class="fm-foot-sum">
+                <div class="item">编制合计 <b id="sumPlan2">—</b> 人</div>
+                <div class="item">预算合计 <b id="sumBudget2">—</b> 万元</div>
+              </div>
+              <div class="spacer"></div>
+              <span class="fm-validate-hint"><span data-icon="shield-check" data-icon-size="13"></span>数字列自动校验：非空且 ≥ 0</span>
+              <button class="btn btn-primary" type="button" id="submitBottomBtn">
+                <span data-icon="check" data-icon-size="14"></span>提交填报
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <section id="templateView" class="hidden">
+          <div class="fm-tpl-grid" id="templateGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js?v=20261208e"></script>
+  <script src="../assets/js/mock-data.js?v=20261209b"></script>
+  <script src="../assets/js/auth.js?v=20261208e"></script>
+  <script src="../assets/js/api.js?v=20261208e"></script>
+  <script src="../assets/js/ui.js?v=20261208e"></script>
+  <script src="../assets/js/theme.js?v=20261208e"></script>
+  <script src="../assets/js/i18n.js?v=20261209b"></script>
+  <script src="../assets/js/shell.js?v=20261208e"></script>
+  <script src="../assets/js/forms.js?v=20261208e"></script>
+</body>
+</html>

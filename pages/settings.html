@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>系统设置 · 智流 FlowMind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='1.7'/%3E%3Ccircle cx='17' cy='7' r='1.7'/%3E%3Ccircle cx='12' cy='17' r='1.7'/%3E%3Cpath d='M8.7 7h6.6M8 8.6l3 6.8M16 8.6l-3 6.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="../assets/js/theme-init.js?v=20261208e"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/pages/workspace.css?v=20261209a" />
+  <link rel="stylesheet" href="../assets/css/pages/settings.css?v=20261208e" />
+</head>
+<body data-shell="app" data-page="settings" data-root="../">
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <div class="main">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">系统设置</h1>
+            <p class="page-subtitle">企业信息、品牌外观、通知、安全与集成。所有保存操作仅在当前演示环境生效。</p>
+          </div>
+        </header>
+
+        <div class="split-nav settings-layout">
+          <aside class="side-nav settings-nav" id="settingsNav">
+            <button class="side-nav-item is-active" type="button" data-settings-panel="company">
+              <span data-icon="building" data-icon-size="16"></span><span>企业信息</span>
+            </button>
+            <button class="side-nav-item" type="button" data-settings-panel="brand">
+              <span data-icon="palette" data-icon-size="16"></span><span>品牌与外观</span>
+            </button>
+            <button class="side-nav-item" type="button" data-settings-panel="notify">
+              <span data-icon="bell" data-icon-size="16"></span><span>通知规则</span>
+            </button>
+            <button class="side-nav-item" type="button" data-settings-panel="security">
+              <span data-icon="shield-check" data-icon-size="16"></span><span>安全策略</span>
+            </button>
+            <button class="side-nav-item" type="button" data-settings-panel="integration">
+              <span data-icon="plug" data-icon-size="16"></span><span>集成与 API</span>
+            </button>
+            <button class="side-nav-item" type="button" data-settings-panel="plan">
+              <span data-icon="cpu" data-icon-size="16"></span><span>套餐用量</span>
+            </button>
+          </aside>
+
+          <div class="settings-panels">
+
+            <!-- 企业信息 -->
+            <section class="settings-panel is-active" data-panel="company">
+              <div class="settings-panel-head">
+                <h2>企业信息</h2>
+                <p>用于工作台展示、审批页眉与导出文件落款。</p>
+              </div>
+              <div class="settings-form">
+                <div class="field"><label class="field-label">企业名称</label><input class="input" id="orgName" value="晨宇科技集团" /></div>
+                <div class="field"><label class="field-label">企业简称</label><input class="input" id="orgShort" value="晨宇科技" /></div>
+                <div class="field"><label class="field-label">所属行业</label>
+                  <select class="select">
+                    <option selected>智能制造 · 企业服务</option>
+                    <option>互联网与软件</option>
+                    <option>金融与保险</option>
+                    <option>零售与消费</option>
+                    <option>其他</option>
+                  </select>
+                </div>
+                <div class="field"><label class="field-label">企业规模</label>
+                  <select class="select">
+                    <option>200 - 1,000 人</option>
+                    <option selected>1,000 - 2,000 人（1,286 人）</option>
+                    <option>2,000 人以上</option>
+                  </select>
+                </div>
+                <div class="field field-full"><label class="field-label">管理员邮箱</label><input class="input" id="orgEmail" type="email" value="admin@chenyu-tech.com" /></div>
+                <div class="field field-full">
+                  <label class="field-label">企业 Logo</label>
+                  <div class="logo-field">
+                    <div class="logo-box"><span data-icon="building" data-icon-size="26"></span></div>
+                    <div class="logo-info">
+                      <div class="fw-500">建议 256 × 256 PNG，透明背景</div>
+                      <div class="text-xs muted-2">当前使用系统默认标识，上传后将在侧边栏与导出文件展示。</div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" type="button" id="uploadLogo">
+                      <span data-icon="upload" data-icon-size="14"></span>上传 Logo
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-footer">
+                <button class="btn btn-primary" type="button" id="saveCompany">保存变更</button>
+              </div>
+            </section>
+
+            <!-- 品牌与外观 -->
+            <section class="settings-panel" data-panel="brand">
+              <div class="settings-panel-head">
+                <h2>品牌与外观</h2>
+                <p>选择色卡后将立即应用当前页面主题，确认后设为组织默认。</p>
+              </div>
+              <div class="settings-block">
+                <div class="settings-block-label">默认主题</div>
+                <div class="brand-theme-grid" id="brandThemes"></div>
+              </div>
+              <div class="settings-block">
+                <div class="settings-block-label">默认强调色</div>
+                <div class="accent-picker" id="accentPicker"></div>
+                <div class="text-xs muted-2 mt-2">强调色用于按钮、链接与图表主色，主题切换后仍保留所选强调色。</div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-row-title">允许员工自定义外观</div>
+                  <div class="setting-row-desc">关闭后，员工仅可使用企业默认主题与强调色。</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="allowCustom" checked /><span class="track"></span></label>
+              </div>
+              <div class="field mt-4">
+                <label class="field-label">登录页品牌语</label>
+                <input class="input" id="brandSlogan" value="让 AI 先做一遍，把时间还给业务。" />
+              </div>
+              <div class="settings-footer">
+                <button class="btn btn-primary" type="button" id="saveBrand">保存为默认</button>
+              </div>
+            </section>
+
+            <!-- 通知规则 -->
+            <section class="settings-panel" data-panel="notify">
+              <div class="settings-panel-head">
+                <h2>通知规则</h2>
+                <p>选择通知渠道与需要订阅的事件类型。</p>
+              </div>
+              <div class="settings-block-label">通知渠道</div>
+              <div class="setting-row">
+                <div class="setting-row-main"><span class="setting-row-icon tone-info"><span data-icon="mail" data-icon-size="16"></span></span>
+                  <div><div class="setting-row-title">邮件通知</div><div class="setting-row-desc">发送至企业邮箱，适合汇总类提醒。</div></div></div>
+                <label class="switch"><input type="checkbox" id="notifyEmailCh" checked /><span class="track"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row-main"><span class="setting-row-icon tone-brand"><span data-icon="bell" data-icon-size="16"></span></span>
+                  <div><div class="setting-row-title">站内信</div><div class="setting-row-desc">在控制台右上角展示未读提醒。</div></div></div>
+                <label class="switch"><input type="checkbox" id="notifyInboxCh" checked /><span class="track"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row-main"><span class="setting-row-icon tone-success"><span data-icon="message-circle" data-icon-size="16"></span></span>
+                  <div><div class="setting-row-title">飞书通知</div><div class="setting-row-desc">通过已连接的飞书人事应用推送。</div></div></div>
+                <label class="switch"><input type="checkbox" id="notifyFeishuCh" checked /><span class="track"></span></label>
+              </div>
+
+              <div class="settings-block-label mt-5">事件订阅</div>
+              <div class="notify-events">
+                <label class="checkbox"><input type="checkbox" data-notice-event="approval" checked /><span>审批待办</span></label>
+                <label class="checkbox"><input type="checkbox" data-notice-event="timeout" checked /><span>流程超时</span></label>
+                <label class="checkbox"><input type="checkbox" data-notice-event="ai_task" checked /><span>AI 任务完成</span></label>
+                <label class="checkbox"><input type="checkbox" data-notice-event="security" checked /><span>安全告警</span></label>
+              </div>
+              <div class="settings-footer">
+                <button class="btn btn-primary" type="button" id="saveNotify">保存通知规则</button>
+              </div>
+            </section>
+
+            <!-- 安全策略 -->
+            <section class="settings-panel" data-panel="security">
+              <div class="settings-panel-head">
+                <h2>安全策略</h2>
+                <p>密码、会话与访问控制策略，变更后对全体成员生效。</p>
+              </div>
+              <div class="settings-form">
+                <div class="field"><label class="field-label">密码最小长度</label><input class="input" type="number" min="6" max="32" value="8" id="secPwdMin" /></div>
+                <div class="field"><label class="field-label">密码有效期</label>
+                  <select class="select" id="secPwdExpire"><option>90 天</option><option selected>180 天</option><option>永久</option></select>
+                </div>
+                <div class="field"><label class="field-label">登录失败锁定次数</label><input class="input" type="number" min="3" max="10" value="5" id="secLoginMax" /></div>
+                <div class="field"><label class="field-label">会话超时</label>
+                  <select class="select" id="secSession"><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="120">2 小时</option><option value="720" selected>12 小时</option></select>
+                </div>
+              </div>
+              <div class="setting-row mt-2">
+                <div>
+                  <div class="setting-row-title">强制双因子认证</div>
+                  <div class="setting-row-desc">管理员与高权限角色登录时需二次验证。</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="secMfa" /><span class="track"></span></label>
+              </div>
+              <div class="field mt-4">
+                <label class="field-label">IP 白名单</label>
+                <textarea class="textarea mono" id="secIpWhitelist" style="min-height:96px">10.20.0.0/16
+203.0.113.0/24</textarea>
+                <div class="field-hint">每行一个 CIDR，留空表示不限制来源 IP。</div>
+              </div>
+              <div class="settings-footer">
+                <button class="btn btn-primary" type="button" id="saveSecurity">保存安全策略</button>
+              </div>
+            </section>
+
+            <!-- 集成与 API -->
+            <section class="settings-panel" data-panel="integration">
+              <div class="settings-panel-head">
+                <h2>集成与 API</h2>
+                <p>用于外部系统调用与事件回调，请妥善保管密钥。</p>
+              </div>
+
+              <div class="settings-block-label">API Key</div>
+              <div class="api-key-list" id="apiKeyList">
+                <div class="api-key-row" data-key="fm_live_sk_9f2c4d8e7a1b6c3d5e0f">
+                  <div class="api-key-main">
+                    <div class="fw-500">生产环境密钥</div>
+                    <div class="text-xs muted-2">创建于 2026-09-12 · 最近使用 今天 10:28</div>
+                  </div>
+                  <span class="api-key-prefix mono" data-prefix>fm_live_sk_9f2c••••••••</span>
+                  <div class="cell-actions">
+                    <button class="btn btn-ghost btn-sm" type="button" data-copy-key>复制</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-reset-key>重置</button>
+                  </div>
+                </div>
+                <div class="api-key-row" data-key="fm_test_sk_3b7e1a9c5d2f8a4e6c0b">
+                  <div class="api-key-main">
+                    <div class="fw-500">测试环境密钥</div>
+                    <div class="text-xs muted-2">创建于 2026-11-02 · 最近使用 昨天 17:40</div>
+                  </div>
+                  <span class="api-key-prefix mono" data-prefix>fm_test_sk_3b7e••••••••</span>
+                  <div class="cell-actions">
+                    <button class="btn btn-ghost btn-sm" type="button" data-copy-key>复制</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-reset-key>重置</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-block-label mt-5">Webhook 地址</div>
+              <div class="field">
+                <div class="input-copy">
+                  <input class="input mono" readonly value="https://flowmind.chenyu-tech.com/api/v1/webhook/wh_8f2c1a" />
+                  <button class="btn btn-secondary btn-sm" type="button" data-copy-value="https://flowmind.chenyu-tech.com/api/v1/webhook/wh_8f2c1a">复制</button>
+                </div>
+                <div class="field-hint">订阅审批、流程与 AI 任务事件，使用 HMAC-SHA256 签名。</div>
+              </div>
+
+              <div class="settings-block-label mt-5">MCP 网关地址</div>
+              <div class="field">
+                <div class="input-copy">
+                  <input class="input mono" readonly value="https://mcp.chenyu-tech.com/gateway" />
+                  <button class="btn btn-secondary btn-sm" type="button" data-copy-value="https://mcp.chenyu-tech.com/gateway">复制</button>
+                </div>
+                <div class="field-hint">用于外部 MCP 服务注册与工具发现，需在企业网络内访问。</div>
+              </div>
+            </section>
+
+            <!-- 套餐用量 -->
+            <section class="settings-panel" data-panel="plan">
+              <div class="settings-panel-head">
+                <h2>套餐用量</h2>
+                <p>当前为集团版套餐，用量按自然月统计。</p>
+              </div>
+
+              <div class="plan-card">
+                <div class="plan-card-top">
+                  <div>
+                    <span class="badge badge-brand">集团版</span>
+                    <h3>集团版 · 年付</h3>
+                    <p>包含 1,500 席位、AI token 5M/月、存储 500 GB，支持私有化部署评估。</p>
+                  </div>
+                  <button class="btn btn-primary btn-sm" type="button" id="upgradePlan">升级套餐</button>
+                </div>
+                <div class="plan-expire"><span data-icon="calendar" data-icon-size="14"></span>到期时间：2027 年 6 月 30 日 · 剩余 205 天</div>
+              </div>
+
+              <div class="usage-list">
+                <div class="usage-item">
+                  <div class="usage-item-head"><span>席位使用</span><b>968 / 1,286</b></div>
+                  <div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+                  <div class="usage-item-foot">75% · 可再添加 318 个席位</div>
+                </div>
+                <div class="usage-item">
+                  <div class="usage-item-head"><span>AI token 用量</span><b>3.2M / 5.0M</b></div>
+                  <div class="progress"><div class="progress-bar" style="width:64%"></div></div>
+                  <div class="usage-item-foot">64% · 按当前速度预计月底使用 4.4M</div>
+                </div>
+                <div class="usage-item">
+                  <div class="usage-item-head"><span>存储用量</span><b>186 GB / 500 GB</b></div>
+                  <div class="progress"><div class="progress-bar is-success" style="width:37%"></div></div>
+                  <div class="usage-item-foot">37% · 文档解析与索引占用为主</div>
+                </div>
+              </div>
+
+              <div class="settings-footer">
+                <button class="btn btn-secondary" type="button" id="invoiceBtn">查看账单</button>
+                <button class="btn btn-primary" type="button" id="upgradePlan2">升级套餐</button>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js?v=20261208e"></script>
+  <script src="../assets/js/mock-data.js?v=20261209b"></script>
+  <script src="../assets/js/auth.js?v=20261208e"></script>
+  <script src="../assets/js/api.js?v=20261208e"></script>
+  <script src="../assets/js/ui.js?v=20261208e"></script>
+  <script src="../assets/js/theme.js?v=20261208e"></script>
+  <script src="../assets/js/i18n.js?v=20261209b"></script>
+  <script src="../assets/js/shell.js?v=20261208e"></script>
+  <script src="../assets/js/settings.js?v=20261209a"></script>
+</body>
+</html>

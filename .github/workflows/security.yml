@@ -1,0 +1,80 @@
+name: Security
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+
+jobs:
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt bandit pip-audit
+      - name: Bandit (medium/high)
+        working-directory: backend
+        run: bandit -r app -ll -q
+      - name: Dependency audit
+        run: pip-audit -r backend/requirements.txt
+
+  dast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+      - name: Start app (test mode)
+        working-directory: backend
+        env:
+          APP_ENV: test
+          DATABASE_URL: sqlite:///./dast.db
+          JWT_SECRET: dast-secret-at-least-32-bytes-long
+          FRONTEND_DIR: ${{ github.workspace }}
+          LLM_API_KEY: ""
+          EMBEDDING_ENABLED: "0"
+          REDIS_URL: ""
+        run: |
+          nohup python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/flowmind.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -sf http://127.0.0.1:8000/api/health && break || sleep 1
+          done
+      - name: ZAP baseline scan
+        run: |
+          mkdir -p .zap
+          docker run --network host -v "${{ github.workspace }}/.zap:/zap/wrk/:rw" \
+            zaproxy/zap-stable zap-baseline.py -t http://127.0.0.1:8000 -I -r zap-report.html || true
+      - name: Upload ZAP report
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-report
+          path: .zap/zap-report.html
+
+  image-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t flowmind:ci .
+      - name: Trivy image scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: flowmind:ci
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: HIGH,CRITICAL

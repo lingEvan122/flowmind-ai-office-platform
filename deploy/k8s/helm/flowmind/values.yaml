@@ -1,0 +1,141 @@
+# FlowMind Helm Chart 默认值（基础层）
+# 环境差异通过 values-dev.yaml / values-staging.yaml / values-prod.yaml 叠加：
+#   helm upgrade --install flowmind ./deploy/k8s/helm/flowmind -f values-prod.yaml
+# 生产密钥请使用 --set / --set-string 或外部密钥管理注入，不要写入版本库。
+
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  # CD 工作流会覆盖为 ghcr.io/<owner>/<repo>
+  repository: ghcr.io/example/flowmind
+  # CD 工作流会覆盖为 git sha；本地调试可用 latest
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+app:
+  # 对应 backend/app/config.py 的 APP_ENV（dev / staging / production）
+  env: dev
+  # 日志级别：debug / info / warning / error
+  logLevel: info
+
+replicaCount:
+  api: 1
+  worker: 1
+
+resources:
+  api:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  worker:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+podAnnotations: {}
+
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+service:
+  type: ClusterIP
+  port: 80
+  # 容器内 uvicorn 监听端口
+  targetPort: 8000
+  annotations: {}
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations: {}
+  host: flowmind.dev.example.com
+  path: /
+  pathType: Prefix
+  tls:
+    enabled: false
+    secretName: flowmind-dev-tls
+
+# 发布模式：RollingUpdate（滚动）| blueGreen（蓝绿）| canary（金丝雀）
+rollout:
+  strategy: RollingUpdate
+
+blueGreen:
+  # 当前承接线上流量的颜色；切换流量时改为 green / blue
+  activeColor: blue
+  blue:
+    replicas: 1
+    # 留空表示复用 image.tag
+    imageTag: ""
+  green:
+    replicas: 1
+    imageTag: ""
+
+canary:
+  # 仅在 rollout.strategy=canary 时生效
+  weight: 10
+  replicas: 1
+  imageTag: ""
+  # 留空则复用 ingress.host
+  host: ""
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 70
+  # 留空表示不启用内存指标
+  targetMemoryUtilizationPercentage: ""
+
+pdb:
+  enabled: true
+  minAvailable: 1
+
+config:
+  # 非敏感配置，写入 ConfigMap
+  otelEnabled: false
+  otelExporterEndpoint: http://otel-collector.observability.svc.cluster.local:4318
+  otelServiceName: flowmind-api
+  sentryEnabled: false
+  clamavHost: ""
+  clamavPort: "3310"
+  feishuAppId: ""
+  feishuRedirectUri: ""
+  oidcIssuer: ""
+  oidcClientId: ""
+  oidcRedirectUri: ""
+  oidcScopes: openid profile email
+
+# 敏感配置，写入 Secret（stringData）。以下均为占位值，切勿提交真实密钥。
+secrets:
+  databaseUrl: "mysql+pymysql://flowmind:CHANGE_ME@mysql:3306/flowmind?charset=utf8mb4"
+  redisUrl: "redis://redis:6379/0"
+  jwtSecret: "CHANGE_ME_AT_LEAST_32_BYTES_RANDOM_STRING"
+  piiKey: ""
+  llmApiKey: ""
+  sentryDsn: ""
+  feishuAppSecret: ""
+  oidcClientSecret: ""
+  wecomWebhook: ""
+  feishuWebhook: ""
+  smtpPassword: ""

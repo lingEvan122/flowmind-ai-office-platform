@@ -1,0 +1,433 @@
+/* =========================================================
+   AI platform page
+   ========================================================= */
+
+.stat-tile-icon.tone-brand { background: var(--brand-soft); color: var(--brand-text); }
+.stat-tile-icon.tone-info { background: var(--info-bg); color: var(--info); }
+.stat-tile-icon.tone-success { background: var(--success-bg); color: var(--success); }
+.stat-tile-icon.tone-violet { background: rgba(109, 40, 217, 0.09); color: #6d28d9; }
+
+[data-mode="dark"] .stat-tile-icon.tone-violet { background: rgba(157, 116, 251, 0.16); color: #bfa2ff; }
+
+/* ---------------- Panels ---------------- */
+
+.tab-panel {
+  display: none;
+  animation: fm-fade-up 0.28s var(--ease);
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+/* ---------------- Model cards ---------------- */
+
+.model-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.model-card {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.model-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.model-card.is-off {
+  opacity: 0.72;
+}
+
+.model-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.model-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  flex: none;
+}
+
+.model-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.model-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.model-switch {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.model-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.model-metric span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+}
+
+.model-metric b {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.model-share {
+  margin-top: 12px;
+}
+
+.model-share-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.model-share-head b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------------- Prompt ---------------- */
+
+.prompt-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.prompt-version {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--brand-text);
+  background: var(--brand-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.prompt-editor {
+  min-height: 220px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* ---------------- Agent tools ---------------- */
+
+.tool-table tbody tr {
+  cursor: pointer;
+}
+
+.tool-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.success-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.success-cell .progress {
+  flex: 1;
+  min-width: 70px;
+}
+
+.success-cell span {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.code-block {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.tool-log {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--border-soft);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.tool-log:last-child {
+  border-bottom: 0;
+}
+
+.tool-log .mono {
+  color: var(--text-tertiary);
+}
+
+/* ---------------- MCP ---------------- */
+
+.mcp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mcp-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.mcp-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.mcp-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mcp-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.mcp-card.is-connected .mcp-icon {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.mcp-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mcp-desc {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.mcp-meta {
+  display: flex;
+  gap: 16px;
+  margin: 13px 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.mcp-meta span {
+  display: block;
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+.mcp-meta b {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mcp-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* ---------------- RAG flow ---------------- */
+
+.rag-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 8px;
+}
+
+.rag-step {
+  position: relative;
+  flex: 1;
+  min-width: 128px;
+  padding: 13px 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+}
+
+.rag-step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.rag-step-name {
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rag-step-tech {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+}
+
+.rag-step-value {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.rag-step-state {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  font-size: 10px;
+  color: var(--success);
+}
+
+.rag-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--border-strong);
+  flex: none;
+}
+
+.rag-kv {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+  padding: 4px 2px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.rag-kv .kv-row b {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* ---------------- Shared modal helpers ---------------- */
+
+.eval-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.eval-form-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.audit-section-title {
+  margin: 18px 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 1200px) {
+  .mcp-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .model-grid,
+  .mcp-grid,
+  .rag-kv {
+    grid-template-columns: 1fr;
+  }
+  .model-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}

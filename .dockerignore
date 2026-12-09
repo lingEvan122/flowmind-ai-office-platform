@@ -1,0 +1,16 @@
+backend/test_*.db*
+backend/*.db*
+backend/flowmind.db*
+backend/langgraph_checkpoints.db*
+backend/test_e2e_server.log
+backend/.pytest_cache
+backend/htmlcov
+backend/.coverage
+backend/__pycache__
+backend/app/__pycache__
+.git
+.github
+scripts
+docs
+materials
+*.log

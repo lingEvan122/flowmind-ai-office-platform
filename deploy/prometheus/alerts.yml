@@ -1,0 +1,51 @@
+groups:
+  - name: flowmind-core
+    rules:
+      - alert: FlowMindApiDown
+        expr: up{job="flowmind-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "FlowMind API 不可用"
+          description: "Prometheus 连续 1 分钟抓取不到 /api/metrics/prometheus。"
+
+      - alert: FlowMindHighErrorRate
+        expr: |
+          sum(rate(flowmind_http_5xx_total[5m]))
+          /
+          clamp_min(sum(rate(flowmind_requests_total[5m])), 0.001) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "FlowMind 5xx 比例超过 5%"
+          description: "近 5 分钟 5xx 比例过高，请检查 trace 日志定位接口。"
+
+      - alert: FlowMindSlowRequests
+        expr: |
+          histogram_quantile(0.95, sum(rate(flowmind_request_duration_ms_bucket[5m])) by (le)) > 1000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "FlowMind P95 响应超过 1s"
+          description: "P95 延迟持续高于 1000ms，排查慢 SQL、LLM 超时或索引重建。"
+
+      - alert: FlowMindJobBacklog
+        expr: flowmind_jobs_queued > 20
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "异步任务积压超过 20"
+          description: "检查 RQ Worker 是否在线、任务是否异常重试。"
+
+      - alert: FlowMindJobFailures
+        expr: flowmind_jobs_failed_total > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "10 分钟内异步任务失败超过 5 次"
+          description: "查看 /api/tasks/{job_id} 与 worker 日志定位失败原因。"

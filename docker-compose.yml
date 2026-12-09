@@ -1,0 +1,53 @@
+# 智流 FlowMind 一键启动
+#   docker compose up -d --build
+#   打开 http://localhost:8000  （初始账号 zhouyuan / 123456）
+#
+# 可选：接入 MySQL / Redis（生产形态）
+#   docker compose --profile mysql up -d
+services:
+  flowmind:
+    build: .
+    image: flowmind:latest
+    container_name: flowmind
+    ports:
+      - "8000:8000"
+    environment:
+      # 生产必须替换为随机长密钥（>=32 字符），否则启动会被拒绝
+      - JWT_SECRET=${JWT_SECRET:-flowmind-compose-secret-please-change-32bytes!}
+      - APP_ENV=production
+      # 演示数据（14 个账号 + 知识库 + 流程样例）；正式环境设为 0
+      - SEED_DEMO=${SEED_DEMO:-1}
+      # 不配置 LLM 时自动回退本地脚本回答，页面功能完整可用
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_FALLBACK_BASE_URL=${LLM_FALLBACK_BASE_URL:-}
+      - REDIS_URL=${REDIS_URL:-}
+      # OCR：镜像内未装 Tesseract，扫描件解析自动跳过 OCR
+    volumes:
+      - flowmind-data:/app/data
+    restart: unless-stopped
+
+  # 可选：MySQL 8（把 DATABASE_URL 指向它即可替换 SQLite）
+  mysql:
+    image: mysql:8.4
+    profiles: ["mysql"]
+    environment:
+      - MYSQL_ROOT_PASSWORD=flowmind-root
+      - MYSQL_DATABASE=flowmind
+      - MYSQL_USER=flowmind
+      - MYSQL_PASSWORD=flowmind-pass
+    volumes:
+      - flowmind-mysql:/var/lib/mysql
+    restart: unless-stopped
+
+  # 可选：Redis 7（任务队列 / 限流）
+  redis:
+    image: redis:7-alpine
+    profiles: ["mysql"]
+    volumes:
+      - flowmind-redis:/data
+    restart: unless-stopped
+
+volumes:
+  flowmind-data:
+  flowmind-mysql:
+  flowmind-redis:

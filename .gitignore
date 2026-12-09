@@ -1,0 +1,41 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+.env
+backend/flowmind.db
+backend/test_flowmind.db
+backend/test_e2e.db*
+backend/test_load.db*
+backend/test_rq.db*
+backend/test_e2e_server.log
+backend/uploads/
+backend/.coverage
+backend/loadtest/*.csv
+backend/loadtest/*_failures.csv
+
+.DS_Store
+Thumbs.db
+
+# 敏感演示材料（含个人证件扫描件，禁止入库）
+materials/
+
+# 面试备战材料（含应答话术，不公开）
+docs/08-面试讲稿与追问.md
+
+# 演示录制脚本与视频
+record/
+backend/tmp_demo/
+demo/*.mp4
+
+# 本地数据库与日志
+*.db-shm
+*.db-wal
+backend/flowmind_record.db
+backend/langgraph_checkpoints.db
+backend/*.log
+
+# Trae 分享包
+.trae-html-share-packages/

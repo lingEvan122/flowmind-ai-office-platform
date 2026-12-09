@@ -1,0 +1,257 @@
+/* =========================================================
+   FlowMind Design Tokens
+   智流 FlowMind · 企业级 AI 办公与流程自动化平台
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* Brand · 深海蓝 */
+  --brand-50: #eff4ff;
+  --brand-100: #dbe6fe;
+  --brand-200: #bfd3fe;
+  --brand-300: #93b4fd;
+  --brand-400: #6090fa;
+  --brand-500: #3b6ff6;
+  --brand-600: #1d4ed8;
+  --brand-700: #1a3fb0;
+  --brand-800: #16337f;
+  --brand-900: #0f2356;
+  --brand-rgb: 29, 78, 216;
+  --brand-soft: #eff4ff;
+  --brand-soft-2: #e2ebff;
+  --brand-text: #1d4ed8;
+
+  /* Neutral surfaces */
+  --bg: #f5f8fd;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafd;
+  --surface-muted: #f1f5f9;
+  --surface-inverse: #0e1729;
+  --border: #e7ebf3;
+  --border-strong: #d6dde9;
+  --border-soft: #eef2f8;
+
+  /* Text */
+  --text: #0e1729;
+  --text-secondary: #4b5a72;
+  --text-tertiary: #8492a6;
+  --text-inverse: #ffffff;
+
+  /* Focus */
+  --ring: rgba(var(--brand-rgb), 0.26);
+
+  /* Sidebar */
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e9edf4;
+  --sidebar-active-bg: var(--brand-soft);
+  --sidebar-active-text: var(--brand-600);
+  --sidebar-label: #98a4b7;
+
+  /* Status */
+  --success: #0e9f6e;
+  --success-bg: #e7f8f1;
+  --warning: #b45309;
+  --warning-bg: #fef4e6;
+  --danger: #d92d20;
+  --danger-bg: #feeceb;
+  --info: #0b72e7;
+  --info-bg: #e8f1fe;
+
+  /* Chart palette */
+  --chart-1: #1d4ed8;
+  --chart-2: #22b8cf;
+  --chart-3: #7c5cfc;
+  --chart-4: #f59f00;
+  --chart-5: #12b76a;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 8px 20px rgba(16, 24, 40, 0.07), 0 2px 6px rgba(16, 24, 40, 0.04);
+  --shadow-lg: 0 18px 48px rgba(16, 24, 40, 0.12), 0 6px 16px rgba(16, 24, 40, 0.06);
+  --shadow-pop: 0 16px 40px rgba(16, 24, 40, 0.16);
+
+  /* Radius & layout */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --sidebar-w: 256px;
+  --sidebar-w-collapsed: 78px;
+  --topbar-h: 64px;
+  --page-max: 1480px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur: 0.18s;
+  --dur-slow: 0.32s;
+}
+
+/* ---------------- Theme presets ---------------- */
+
+[data-theme="ocean"] {
+  --bg: #f5f8fd;
+  --surface-subtle: #f8fafd;
+  --sidebar-bg: #ffffff;
+}
+
+[data-theme="teal"] {
+  --brand-50: #eefaf7;
+  --brand-100: #d5f5ec;
+  --brand-200: #a9ebda;
+  --brand-300: #6fd8c1;
+  --brand-400: #2fbea3;
+  --brand-500: #14a38a;
+  --brand-600: #0f766e;
+  --brand-700: #0e625c;
+  --brand-800: #0d4f4a;
+  --brand-900: #0a3b38;
+  --brand-rgb: 15, 118, 110;
+  --brand-soft: #eefaf7;
+  --brand-soft-2: #ddf4ef;
+  --brand-text: #0f766e;
+  --bg: #f4faf9;
+  --surface-subtle: #f7fcfb;
+  --sidebar-bg: #ffffff;
+  --chart-1: #0f766e;
+  --chart-2: #3b82f6;
+}
+
+[data-theme="violet"] {
+  --brand-50: #f6f2ff;
+  --brand-100: #ece4ff;
+  --brand-200: #d9c9ff;
+  --brand-300: #bfa2ff;
+  --brand-400: #9d74fb;
+  --brand-500: #8352f4;
+  --brand-600: #6d28d9;
+  --brand-700: #5b21b6;
+  --brand-800: #4a1a93;
+  --brand-900: #371470;
+  --brand-rgb: 109, 40, 217;
+  --brand-soft: #f6f2ff;
+  --brand-soft-2: #ece4ff;
+  --brand-text: #6d28d9;
+  --bg: #f8f6fe;
+  --surface-subtle: #fbf9ff;
+  --sidebar-bg: #ffffff;
+  --chart-1: #6d28d9;
+  --chart-2: #0ea5e9;
+}
+
+[data-theme="graphite"] {
+  --brand-50: #f4f6f9;
+  --brand-100: #e8ecf2;
+  --brand-200: #d2d9e3;
+  --brand-300: #aeb9c9;
+  --brand-400: #8593a8;
+  --brand-500: #64748b;
+  --brand-600: #475569;
+  --brand-700: #334155;
+  --brand-800: #253244;
+  --brand-900: #1a2434;
+  --brand-rgb: 71, 85, 105;
+  --brand-soft: #f1f4f8;
+  --brand-soft-2: #e7ecf3;
+  --brand-text: #334155;
+  --bg: #f6f7f9;
+  --surface-subtle: #fafbfc;
+  --sidebar-bg: #ffffff;
+  --chart-1: #475569;
+  --chart-2: #3b82f6;
+}
+
+/* ---------------- Accent colors ---------------- */
+
+[data-accent="blue"] {
+  --brand-50: #eff4ff; --brand-100: #dbe6fe; --brand-200: #bfd3fe; --brand-300: #93b4fd;
+  --brand-400: #6090fa; --brand-500: #3b6ff6; --brand-600: #1d4ed8; --brand-700: #1a3fb0;
+  --brand-800: #16337f; --brand-rgb: 29, 78, 216; --brand-soft: #eff4ff;
+  --brand-soft-2: #e2ebff; --brand-text: #1d4ed8; --chart-1: #1d4ed8;
+}
+[data-accent="indigo"] {
+  --brand-50: #eef2ff; --brand-100: #e0e7ff; --brand-200: #c7d2fe; --brand-300: #a5b4fc;
+  --brand-400: #818cf8; --brand-500: #6366f1; --brand-600: #4f46e5; --brand-700: #4338ca;
+  --brand-800: #3730a3; --brand-rgb: 79, 70, 229; --brand-soft: #eef2ff;
+  --brand-soft-2: #e0e7ff; --brand-text: #4f46e5; --chart-1: #4f46e5;
+}
+[data-accent="teal"] {
+  --brand-50: #eefaf7; --brand-100: #d5f5ec; --brand-200: #a9ebda; --brand-300: #6fd8c1;
+  --brand-400: #2fbea3; --brand-500: #14a38a; --brand-600: #0f766e; --brand-700: #0e625c;
+  --brand-800: #0d4f4a; --brand-rgb: 15, 118, 110; --brand-soft: #eefaf7;
+  --brand-soft-2: #ddf4ef; --brand-text: #0f766e; --chart-1: #0f766e;
+}
+[data-accent="violet"] {
+  --brand-50: #f6f2ff; --brand-100: #ece4ff; --brand-200: #d9c9ff; --brand-300: #bfa2ff;
+  --brand-400: #9d74fb; --brand-500: #8352f4; --brand-600: #6d28d9; --brand-700: #5b21b6;
+  --brand-800: #4a1a93; --brand-rgb: 109, 40, 217; --brand-soft: #f6f2ff;
+  --brand-soft-2: #ece4ff; --brand-text: #6d28d9; --chart-1: #6d28d9;
+}
+[data-accent="cyan"] {
+  --brand-50: #ecfeff; --brand-100: #cffafe; --brand-200: #a5f3fc; --brand-300: #67e8f9;
+  --brand-400: #22d3ee; --brand-500: #06b6d4; --brand-600: #0891b2; --brand-700: #0e7490;
+  --brand-800: #155e75; --brand-rgb: 8, 145, 178; --brand-soft: #ecfeff;
+  --brand-soft-2: #cffafe; --brand-text: #0e7490; --chart-1: #0891b2;
+}
+[data-accent="amber"] {
+  --brand-50: #fffbeb; --brand-100: #fef3c7; --brand-200: #fde68a; --brand-300: #fcd34d;
+  --brand-400: #fbbf24; --brand-500: #f59e0b; --brand-600: #b45309; --brand-700: #92400e;
+  --brand-800: #78350f; --brand-rgb: 180, 83, 9; --brand-soft: #fffbeb;
+  --brand-soft-2: #fef3c7; --brand-text: #b45309; --chart-1: #b45309;
+}
+[data-accent="rose"] {
+  --brand-50: #fff1f2; --brand-100: #ffe4e6; --brand-200: #fecdd3; --brand-300: #fda4af;
+  --brand-400: #fb7185; --brand-500: #f43f5e; --brand-600: #be123c; --brand-700: #9f1239;
+  --brand-800: #881337; --brand-rgb: 190, 18, 60; --brand-soft: #fff1f2;
+  --brand-soft-2: #ffe4e6; --brand-text: #be123c; --chart-1: #be123c;
+}
+[data-accent="slate"] {
+  --brand-50: #f1f5f9; --brand-100: #e2e8f0; --brand-200: #cbd5e1; --brand-300: #94a3b8;
+  --brand-400: #64748b; --brand-500: #475569; --brand-600: #334155; --brand-700: #1e293b;
+  --brand-800: #172033; --brand-rgb: 51, 65, 85; --brand-soft: #f1f5f9;
+  --brand-soft-2: #e2e8f0; --brand-text: #334155; --chart-1: #334155;
+}
+
+/* ---------------- Dark mode ---------------- */
+
+[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #0a1120;
+  --surface: #101a2d;
+  --surface-subtle: #0d1626;
+  --surface-muted: #16223a;
+  --surface-inverse: #e8eef9;
+  --border: #1d2a44;
+  --border-strong: #2b3b58;
+  --border-soft: #17233b;
+  --text: #e9effa;
+  --text-secondary: #a7b5cb;
+  --text-tertiary: #6e7f9a;
+  --text-inverse: #0a1120;
+  --sidebar-bg: #0c1526;
+  --sidebar-border: #1b2740;
+  --sidebar-label: #5c6c87;
+  --brand-soft: rgba(var(--brand-rgb), 0.16);
+  --brand-soft-2: rgba(var(--brand-rgb), 0.24);
+  --brand-text: var(--brand-400);
+  --sidebar-active-bg: rgba(var(--brand-rgb), 0.16);
+  --sidebar-active-text: #dce8ff;
+  --ring: rgba(var(--brand-rgb), 0.4);
+  --success-bg: rgba(14, 159, 110, 0.16);
+  --warning-bg: rgba(180, 83, 9, 0.2);
+  --danger-bg: rgba(217, 45, 32, 0.18);
+  --info-bg: rgba(11, 114, 231, 0.18);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.36), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.55);
+}

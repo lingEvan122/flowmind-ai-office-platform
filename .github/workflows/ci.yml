@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt pip-audit
+
+      - name: Lint (syntax / undefined names)
+        working-directory: backend
+        run: ruff check app --select E9,F63,F7,F82
+
+      - name: Run tests with coverage gate
+        working-directory: backend
+        run: pytest -q --cov=app --cov-report=term --cov-fail-under=70
+
+      - name: Dependency vulnerability scan
+        run: pip-audit -r backend/requirements.txt
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt playwright
+
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Run E2E (login / 16 pages / AI / report / workflow)
+        working-directory: backend
+        run: pytest tests_e2e -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t flowmind:ci .

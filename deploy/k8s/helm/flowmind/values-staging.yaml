@@ -1,0 +1,53 @@
+# staging 环境：双副本、开启 OTEL/Sentry 与 HPA，用于发布前验证
+app:
+  env: staging
+  logLevel: info
+
+replicaCount:
+  api: 2
+  worker: 1
+
+image:
+  tag: "staging"
+
+resources:
+  api:
+    requests:
+      cpu: 200m
+      memory: 384Mi
+    limits:
+      cpu: 800m
+      memory: 768Mi
+  worker:
+    requests:
+      cpu: 200m
+      memory: 384Mi
+    limits:
+      cpu: 800m
+      memory: 768Mi
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: ""
+
+pdb:
+  enabled: true
+  minAvailable: 1
+
+ingress:
+  host: flowmind.staging.example.com
+  tls:
+    enabled: true
+    secretName: flowmind-staging-tls
+
+config:
+  otelEnabled: true
+  otelExporterEndpoint: http://otel-collector.observability.svc.cluster.local:4318
+  otelServiceName: flowmind-api-staging
+  sentryEnabled: true
+
+rollout:
+  strategy: RollingUpdate

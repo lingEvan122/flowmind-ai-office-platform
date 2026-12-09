@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>流程设计器 · 智流 FlowMind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='1.7'/%3E%3Ccircle cx='17' cy='7' r='1.7'/%3E%3Ccircle cx='12' cy='17' r='1.7'/%3E%3Cpath d='M8.7 7h6.6M8 8.6l3 6.8M16 8.6l-3 6.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="../assets/js/theme-init.js?v=20261208e"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/pages/workspace.css?v=20261209a" />
+  <link rel="stylesheet" href="../assets/css/pages/designer.css?v=20261208e" />
+</head>
+<body data-shell="app" data-page="designer" data-root="../">
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <div class="main">
+      <div id="topbar-root"></div>
+
+      <main class="page-content designer-page">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">流程设计器</h1>
+            <p class="page-subtitle">可视化编排审批、条件分支、Agent 节点与人工确认，保存后一键发布生效。</p>
+          </div>
+          <div class="page-actions">
+            <span class="nd-version" id="versionBadge">草稿 · v0.9.4</span>
+            <button class="btn btn-secondary" type="button" id="testBtn">
+              <span data-icon="play" data-icon-size="15"></span>测试运行
+            </button>
+            <button class="btn btn-secondary" type="button" id="saveBtn">
+              <span data-icon="check" data-icon-size="15"></span>保存
+            </button>
+            <button class="btn btn-primary" type="button" id="publishBtn">
+              <span data-icon="send" data-icon-size="15"></span>发布
+            </button>
+          </div>
+        </header>
+
+        <section class="nd-shell">
+          <aside class="nd-panel nd-palette">
+            <div class="nd-panel-head">节点面板 <span class="text-xs muted-2">点击添加</span></div>
+            <div class="nd-palette-body">
+              <div class="nd-palette-group">
+                <div class="nd-panel-label">基础节点</div>
+                <button class="nd-palette-item" type="button" data-add="start">
+                  <span class="nd-pal-ico nd-tone-start"><span data-icon="play" data-icon-size="14"></span></span>
+                  开始节点<span class="nd-plus">+</span>
+                </button>
+                <button class="nd-palette-item" type="button" data-add="end">
+                  <span class="nd-pal-ico nd-tone-end"><span data-icon="check-circle" data-icon-size="14"></span></span>
+                  结束节点<span class="nd-plus">+</span>
+                </button>
+              </div>
+              <div class="nd-palette-group">
+                <div class="nd-panel-label">智能节点</div>
+                <button class="nd-palette-item" type="button" data-add="ai">
+                  <span class="nd-pal-ico nd-tone-ai"><span data-icon="sparkles" data-icon-size="14"></span></span>
+                  AI 节点<span class="nd-plus">+</span>
+                </button>
+                <button class="nd-palette-item" type="button" data-add="condition">
+                  <span class="nd-pal-ico nd-tone-condition"><span data-icon="git-branch" data-icon-size="14"></span></span>
+                  条件分支<span class="nd-plus">+</span>
+                </button>
+              </div>
+              <div class="nd-palette-group">
+                <div class="nd-panel-label">人工节点</div>
+                <button class="nd-palette-item" type="button" data-add="approval">
+                  <span class="nd-pal-ico nd-tone-approval"><span data-icon="user-check" data-icon-size="14"></span></span>
+                  审批节点<span class="nd-plus">+</span>
+                </button>
+                <button class="nd-palette-item" type="button" data-add="human">
+                  <span class="nd-pal-ico nd-tone-human"><span data-icon="shield-check" data-icon-size="14"></span></span>
+                  人工确认<span class="nd-plus">+</span>
+                </button>
+              </div>
+              <div class="nd-palette-tip">点击左侧节点类型，将在画布预设位置追加节点并自动选中，可在右侧属性面板继续配置。</div>
+            </div>
+          </aside>
+
+          <div class="nd-canvas-wrap">
+            <div class="nd-canvas" id="ndCanvas">
+              <div class="nd-stage" id="ndStage">
+                <svg class="nd-links" id="ndLinks" width="900" height="660" viewBox="0 0 900 660" aria-hidden="true">
+                  <defs>
+                    <marker id="ndArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M0 0 L10 5 L0 10 z" fill="var(--border-strong)"></path>
+                    </marker>
+                  </defs>
+                </svg>
+                <div class="nd-nodes" id="ndNodes"></div>
+              </div>
+            </div>
+            <div class="nd-canvas-chip"><span class="dot"></span>草稿自动保存 · 最近编辑 10:24</div>
+            <div class="nd-toolbar">
+              <button class="nd-tool-btn" type="button" data-zoom="out" aria-label="缩小">−</button>
+              <span class="nd-zoom-level" id="zoomLevel">100%</span>
+              <button class="nd-tool-btn" type="button" data-zoom="in" aria-label="放大">＋</button>
+              <span class="nd-tool-sep"></span>
+              <button class="nd-tool-btn nd-tool-fit" type="button" data-zoom="fit">适应画布</button>
+            </div>
+          </div>
+
+          <aside class="nd-panel nd-props">
+            <div class="nd-panel-head">属性面板 <span class="text-xs muted-2" id="propNodeId">未选择节点</span></div>
+            <div class="nd-props-body" id="ndProps"></div>
+            <div class="nd-props-foot">
+              <button class="btn btn-primary btn-block" type="button" id="savePropBtn" disabled>
+                保存节点配置
+              </button>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js?v=20261208e"></script>
+  <script src="../assets/js/mock-data.js?v=20261209b"></script>
+  <script src="../assets/js/auth.js?v=20261208e"></script>
+  <script src="../assets/js/api.js?v=20261208e"></script>
+  <script src="../assets/js/ui.js?v=20261208e"></script>
+  <script src="../assets/js/theme.js?v=20261208e"></script>
+  <script src="../assets/js/i18n.js?v=20261209b"></script>
+  <script src="../assets/js/shell.js?v=20261208e"></script>
+  <script src="../assets/js/designer.js?v=20261209b"></script>
+</body>
+</html>

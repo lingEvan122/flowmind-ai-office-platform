@@ -1,0 +1,27 @@
+{{- $fullName := include "flowmind.fullname" . -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $fullName }}-config
+  labels:
+    {{- include "flowmind.labels" . | nindent 4 }}
+data:
+  # 运行环境与日志
+  APP_ENV: {{ .Values.app.env | quote }}
+  LOG_LEVEL: {{ .Values.app.logLevel | quote }}
+  UPLOAD_DIR: "/data/uploads"
+  # 可观测性（SENTRY_DSN 在 Secret 中，关闭时为空）
+  OTEL_ENABLED: {{ ternary "1" "0" .Values.config.otelEnabled | quote }}
+  OTEL_EXPORTER_OTLP_ENDPOINT: {{ .Values.config.otelExporterEndpoint | quote }}
+  OTEL_SERVICE_NAME: {{ .Values.config.otelServiceName | quote }}
+  SENTRY_ENV: {{ .Values.app.env | quote }}
+  # 病毒扫描（ClamAV INSTREAM）
+  CLAMAV_HOST: {{ .Values.config.clamavHost | quote }}
+  CLAMAV_PORT: {{ .Values.config.clamavPort | quote }}
+  # 飞书 / 通用 OIDC 单点登录（密钥在 Secret 中）
+  FEISHU_APP_ID: {{ .Values.config.feishuAppId | quote }}
+  FEISHU_REDIRECT_URI: {{ .Values.config.feishuRedirectUri | quote }}
+  OIDC_ISSUER: {{ .Values.config.oidcIssuer | quote }}
+  OIDC_CLIENT_ID: {{ .Values.config.oidcClientId | quote }}
+  OIDC_REDIRECT_URI: {{ .Values.config.oidcRedirectUri | quote }}
+  OIDC_SCOPES: {{ .Values.config.oidcScopes | quote }}

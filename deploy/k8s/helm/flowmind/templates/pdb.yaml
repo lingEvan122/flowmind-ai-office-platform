@@ -1,0 +1,15 @@
+{{- if .Values.pdb.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "flowmind.fullname" . }}-api
+  labels:
+    {{- include "flowmind.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  minAvailable: {{ .Values.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "flowmind.selectorLabels" . | nindent 6 }}
+      flowmind.io/track: {{ include "flowmind.activeTrack" . }}
+{{- end }}

@@ -1,0 +1,21 @@
+FlowMind 部署完成
+==================
+
+发布名称: {{ .Release.Name }}
+命名空间: {{ .Release.Namespace }}
+发布模式: {{ .Values.rollout.strategy }}
+环境: {{ .Values.app.env }}
+镜像: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+
+访问方式:
+{{- if .Values.ingress.enabled }}
+  对外地址: http{{ if .Values.ingress.tls.enabled }}s{{ end }}://{{ .Values.ingress.host }}
+{{- else }}
+  集群内地址: http://{{ include "flowmind.fullname" . }}.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}
+{{- end }}
+
+常用命令:
+  kubectl -n {{ .Release.Namespace }} get deploy,svc,ingress
+  kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ include "flowmind.apiDeploymentName" . }}
+
+发布与回滚说明见 deploy/k8s/README.md。

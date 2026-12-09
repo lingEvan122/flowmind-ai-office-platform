@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 评测中心 · 智流 FlowMind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='1.7'/%3E%3Ccircle cx='17' cy='7' r='1.7'/%3E%3Ccircle cx='12' cy='17' r='1.7'/%3E%3Cpath d='M8.7 7h6.6M8 8.6l3 6.8M16 8.6l-3 6.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="../assets/js/theme-init.js?v=20261208e"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/pages/workspace.css?v=20261209a" />
+  <link rel="stylesheet" href="../assets/css/pages/evaluation.css?v=20261208e" />
+</head>
+<body data-shell="app" data-page="evaluation" data-root="../">
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <div class="main">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">AI 评测中心</h1>
+            <p class="page-subtitle">离线评测、bad case 回流与成本监控，持续校准 RAG 与 Agent 的回答质量。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" type="button" id="newEvalBtn">
+              <span data-icon="plus" data-icon-size="16"></span>新建评测
+            </button>
+          </div>
+        </header>
+
+        <section class="stat-strip">
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-brand"><span data-icon="target" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">回答准确率</div><div class="stat-tile-value">86.2<small>%</small></div><div class="stat-tile-foot">较上一版本 +1.8pt</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-info"><span data-icon="search" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">Recall@5</div><div class="stat-tile-value">0.81</div><div class="stat-tile-foot">混合检索 + 重排</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-warning"><span data-icon="alert-triangle" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">幻觉率</div><div class="stat-tile-value">4.2<small>%</small></div><div class="stat-tile-foot">较上一版本 -0.6pt</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-violet"><span data-icon="zap" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">单次成本</div><div class="stat-tile-value">¥0.012</div><div class="stat-tile-foot">约 1,842 tokens / 次</div></div>
+          </div>
+        </section>
+
+        <div class="eval-note">
+          <span data-icon="info" data-icon-size="14"></span>
+          口径说明：自建 500 条问答集 · 离线评测口径 · 所有指标均为演示数据
+        </div>
+
+        <div class="page-toolbar">
+          <div class="tabs" id="evalTabs">
+            <button class="tab is-active" type="button" data-panel="overview">概览</button>
+            <button class="tab" type="button" data-panel="datasets">评测集</button>
+            <button class="tab" type="button" data-panel="runs">评测任务</button>
+            <button class="tab" type="button" data-panel="compare">模型对比</button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <span class="badge badge-neutral">离线评测 · 演示</span>
+        </div>
+
+        <!-- 概览 -->
+        <section class="tab-panel is-active" data-tab-panel="overview">
+          <div class="eval-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <div class="card-title">准确率与幻觉率趋势 <span class="sub">近 5 个版本</span></div>
+                <span class="badge badge-success">v2.4.1</span>
+              </div>
+              <div class="card-body">
+                <div class="eval-chart" id="evalTrendChart"></div>
+              </div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-header">
+                <div class="card-title">错误类型分布 <span class="sub">bad case 归因</span></div>
+              </div>
+              <div class="card-body">
+                <div class="eval-chart" id="evalErrorChart"></div>
+              </div>
+            </div>
+          </div>
+
+          <section class="card table-card mt-4">
+            <div class="card-header">
+              <div class="card-title">最近评测任务</div>
+              <button class="btn btn-ghost btn-sm" type="button" data-goto="runs">查看全部 <span data-icon="arrow-right" data-icon-size="13"></span></button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>任务名</th>
+                    <th>数据集</th>
+                    <th style="width:92px">准确率</th>
+                    <th style="width:80px">Recall</th>
+                    <th style="width:86px">幻觉率</th>
+                    <th style="width:80px">成本</th>
+                    <th style="width:76px">耗时</th>
+                    <th style="width:88px">状态</th>
+                  </tr>
+                </thead>
+                <tbody id="recentRunsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- 评测集 -->
+        <section class="tab-panel" data-tab-panel="datasets">
+          <section class="card table-card">
+            <div class="card-header">
+              <div class="card-title">评测集 <span class="sub">用于离线回归评测</span></div>
+              <button class="btn btn-secondary btn-sm" type="button" id="newDatasetBtn">
+                <span data-icon="plus" data-icon-size="14"></span>新建评测集
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>名称</th>
+                    <th style="width:96px">类型</th>
+                    <th style="width:86px">样本数</th>
+                    <th style="width:96px">负责人</th>
+                    <th style="width:106px">更新时间</th>
+                    <th style="width:96px">质量状态</th>
+                    <th style="width:88px;text-align:right">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="datasetRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- 评测任务 -->
+        <section class="tab-panel" data-tab-panel="runs">
+          <section class="card table-card">
+            <div class="card-header">
+              <div class="card-title">评测任务 <span class="sub">最近 7 天</span></div>
+              <button class="btn btn-secondary btn-sm" type="button" id="newRunBtn">
+                <span data-icon="play" data-icon-size="14"></span>新建评测
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>任务名</th>
+                    <th>数据集</th>
+                    <th style="width:92px">准确率</th>
+                    <th style="width:80px">Recall</th>
+                    <th style="width:86px">幻觉率</th>
+                    <th style="width:80px">成本</th>
+                    <th style="width:76px">耗时</th>
+                    <th style="width:88px">状态</th>
+                  </tr>
+                </thead>
+                <tbody id="taskRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- 模型对比 -->
+        <section class="tab-panel" data-tab-panel="compare">
+          <section class="card table-card">
+            <div class="card-header">
+              <div class="card-title">模型对比 <span class="sub">同一评测集 · 离线评测</span></div>
+              <span class="badge badge-neutral">500 条问答集</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table compare-table">
+                <thead>
+                  <tr>
+                    <th>模型</th>
+                    <th style="width:110px">回答准确率</th>
+                    <th style="width:100px">平均延迟</th>
+                    <th style="width:110px">单次成本</th>
+                    <th style="width:96px">可用性</th>
+                    <th>适用场景</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="strong">deepseek-chat</td>
+                    <td><span class="metric">86.2%</span></td>
+                    <td><span class="metric">1.8s</span></td>
+                    <td><span class="metric">¥0.012</span></td>
+                    <td><span class="metric best">99.95%</span></td>
+                    <td class="text-xs muted">复杂问答、长文分析与报告生成</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">qwen2.5:7b</td>
+                    <td><span class="metric">79.4%</span></td>
+                    <td><span class="metric">9.3s</span></td>
+                    <td><span class="metric best">本地免费</span></td>
+                    <td><span class="metric">99.60%</span></td>
+                    <td class="text-xs muted">隐私优先、断网可用的本地备用</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card chart-card mt-4">
+            <div class="card-header">
+              <div class="card-title">回答准确率对比</div>
+              <span class="badge badge-neutral">离线评测</span>
+            </div>
+            <div class="card-body">
+              <div class="eval-chart" id="compareChart"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/vendor/echarts.min.js?v=20261208e"></script>
+  <script src="../assets/js/icons.js?v=20261208e"></script>
+  <script src="../assets/js/mock-data.js?v=20261209b"></script>
+  <script src="../assets/js/auth.js?v=20261208e"></script>
+  <script src="../assets/js/api.js?v=20261208e"></script>
+  <script src="../assets/js/ui.js?v=20261208e"></script>
+  <script src="../assets/js/theme.js?v=20261208e"></script>
+  <script src="../assets/js/i18n.js?v=20261209b"></script>
+  <script src="../assets/js/shell.js?v=20261208e"></script>
+  <script src="../assets/js/charts.js?v=20261208e"></script>
+  <script src="../assets/js/evaluation.js?v=20261209b"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+/* =========================================================
+   Analytics dashboard
+   ========================================================= */
+
+.tone-brand { background: var(--brand-soft); color: var(--brand-text); }
+.tone-success { background: var(--success-bg); color: var(--success); }
+.tone-warning { background: var(--warning-bg); color: var(--warning); }
+.tone-violet { background: rgba(109, 40, 217, 0.09); color: #6d28d9; }
+
+[data-mode="dark"] .tone-violet { background: rgba(157, 116, 251, 0.16); color: #bfa2ff; }
+
+/* ---------------- Grids ---------------- */
+
+.an-grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+
+.an-grid-top {
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+}
+
+.an-grid-mid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1fr);
+}
+
+.an-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.an-card .card-header {
+  padding: 14px 18px;
+}
+
+.an-card .card-title {
+  font-size: 13.5px;
+}
+
+.an-chart-body {
+  padding: 12px 16px 12px;
+}
+
+.an-chart-box {
+  width: 100%;
+  height: 252px;
+}
+
+.an-chart-box-sm {
+  width: 100%;
+  height: 200px;
+}
+
+/* ---------------- Donut ---------------- */
+
+.an-donut-wrap {
+  position: relative;
+}
+
+.an-donut-center {
+  position: absolute;
+  left: 34%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  line-height: 1.2;
+}
+
+.an-donut-center b {
+  display: block;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.an-donut-center span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+/* ---------------- AI cost ---------------- */
+
+.an-cost-body {
+  padding: 16px 18px 14px;
+}
+
+.an-cost-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.an-cost-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.an-cost-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.an-cost-value b {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.an-cost-value small {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.an-cost-pct {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brand-text);
+  padding-bottom: 2px;
+}
+
+.an-cost-rows {
+  margin-top: 10px;
+}
+
+.an-cost-rows .kv-row {
+  padding: 6px 0;
+  font-size: 11px;
+}
+
+.an-cost-rows .kv-row b {
+  font-size: 11.5px;
+}
+
+/* ---------------- Ranking ---------------- */
+
+.an-rank-body {
+  padding: 8px 18px 10px;
+}
+
+.an-rank-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  border-top: 1px dashed var(--border-soft);
+}
+
+.an-rank-item:first-child {
+  border-top: 0;
+}
+
+.an-rank-no {
+  width: 16px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-align: center;
+  flex: none;
+}
+
+.an-rank-item:first-child .an-rank-no {
+  color: var(--brand-text);
+}
+
+.an-rank-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.an-rank-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.an-rank-dept {
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+.an-rank-stat {
+  text-align: right;
+  flex: none;
+}
+
+.an-rank-stat b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.an-rank-stat span {
+  font-size: 9.5px;
+  color: var(--text-tertiary);
+}
+
+/* ---------------- Insights ---------------- */
+
+.an-insights {
+  overflow: hidden;
+}
+
+.an-insights .card-header {
+  padding: 14px 18px;
+}
+
+.an-insight-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.an-insight {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.an-insight:hover {
+  background: var(--surface-subtle);
+}
+
+.an-insight-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.an-insight-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.an-insight-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.an-insight-text {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.an-insight-meta {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  padding-top: 2px;
+}
+
+.an-tone-warning { background: var(--warning-bg); color: var(--warning); }
+.an-tone-success { background: var(--success-bg); color: var(--success); }
+.an-tone-brand { background: var(--brand-soft); color: var(--brand-text); }
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 1240px) {
+  .an-grid-mid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .an-grid-mid > .an-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .an-rank-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 22px;
+  }
+  .an-rank-item:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .an-grid-top {
+    grid-template-columns: 1fr;
+  }
+  .an-grid-mid {
+    grid-template-columns: 1fr;
+  }
+  .an-grid-mid > .an-card:last-child {
+    grid-column: auto;
+  }
+  .an-rank-body {
+    display: block;
+  }
+  .an-rank-item:nth-child(2) {
+    border-top: 1px dashed var(--border-soft);
+  }
+}
+
+@media (max-width: 700px) {
+  .page-header .page-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .an-chart-box {
+    height: 220px;
+  }
+  .an-chart-box-sm {
+    height: 190px;
+  }
+  .an-insight {
+    flex-wrap: wrap;
+  }
+  .an-insight-meta {
+    width: 100%;
+    padding-left: 46px;
+  }
+}

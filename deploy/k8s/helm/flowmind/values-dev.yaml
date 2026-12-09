@@ -1,0 +1,45 @@
+# dev 环境：单副本、低资源、关闭外部可观测性，便于快速迭代
+app:
+  env: dev
+  logLevel: debug
+
+replicaCount:
+  api: 1
+  worker: 1
+
+image:
+  tag: "dev"
+
+resources:
+  api:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 300m
+      memory: 384Mi
+  worker:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 300m
+      memory: 384Mi
+
+hpa:
+  enabled: false
+
+pdb:
+  enabled: false
+
+ingress:
+  host: flowmind.dev.example.com
+  tls:
+    enabled: false
+
+config:
+  otelEnabled: false
+  sentryEnabled: false
+
+rollout:
+  strategy: RollingUpdate

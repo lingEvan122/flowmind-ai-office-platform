@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 能力中台 · 智流 FlowMind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='1.7'/%3E%3Ccircle cx='17' cy='7' r='1.7'/%3E%3Ccircle cx='12' cy='17' r='1.7'/%3E%3Cpath d='M8.7 7h6.6M8 8.6l3 6.8M16 8.6l-3 6.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="../assets/js/theme-init.js?v=20261208e"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/pages/workspace.css?v=20261209a" />
+  <link rel="stylesheet" href="../assets/css/pages/ai-platform.css?v=20261208e" />
+</head>
+<body data-shell="app" data-page="ai-platform" data-root="../">
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <div class="main">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">AI 能力中台</h1>
+            <p class="page-subtitle">统一管理模型、Prompt、Agent 工具、MCP 连接与 RAG 流水线，支撑上层业务场景。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" type="button" id="testConnBtn">
+              <span data-icon="plug" data-icon-size="16"></span>测试连接
+            </button>
+            <button class="btn btn-primary" type="button" id="newToolBtn">
+              <span data-icon="plus" data-icon-size="16"></span>新建 Agent 工具
+            </button>
+          </div>
+        </header>
+
+        <section class="stat-strip">
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-brand"><span data-icon="cpu" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">在线模型</div><div class="stat-tile-value" id="onlineModels">3<small>个</small></div><div class="stat-tile-foot">含 2 个备用路由</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-violet"><span data-icon="file-text" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">Prompt 版本</div><div class="stat-tile-value">12<small>个</small></div><div class="stat-tile-foot">4 个提示词已发布</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-success"><span data-icon="wrench" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">Agent 工具</div><div class="stat-tile-value" id="toolCount">42<small>个</small></div><div class="stat-tile-foot">平均成功率 97.6%</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-info"><span data-icon="plug" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">MCP 连接</div><div class="stat-tile-value" id="mcpCount">3<small>/5</small></div><div class="stat-tile-foot">飞书 / 企微 / 用友</div></div>
+          </div>
+        </section>
+
+        <div class="page-toolbar">
+          <div class="tabs" id="platformTabs">
+            <button class="tab is-active" type="button" data-panel="models">模型路由</button>
+            <button class="tab" type="button" data-panel="prompts">Prompt 管理</button>
+            <button class="tab" type="button" data-panel="tools">Agent 工具</button>
+            <button class="tab" type="button" data-panel="mcp">MCP 连接器</button>
+            <button class="tab" type="button" data-panel="rag">RAG 流水线</button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <span class="badge badge-neutral">演示环境</span>
+          <button class="btn btn-primary btn-sm" type="button" id="publishVersionTop">
+            <span data-icon="send" data-icon-size="14"></span>发布新版本
+          </button>
+        </div>
+
+        <!-- 模型路由 -->
+        <section class="tab-panel is-active" data-tab-panel="models">
+          <div class="model-grid" id="modelGrid"></div>
+
+          <section class="card table-card mt-4">
+            <div class="card-header">
+              <div class="card-title">路由规则 <span class="sub">按场景选择主模型与兜底</span></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>业务场景</th>
+                    <th>主模型</th>
+                    <th>兜底模型</th>
+                    <th>策略</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="strong">通用问答 / 知识检索</td><td>deepseek-chat</td><td>qwen2.5:7b</td><td class="text-xs muted">低置信度或超时自动降级</td></tr>
+                  <tr><td class="strong">高频轻量指令</td><td>deepseek-chat</td><td>qwen2.5:7b</td><td class="text-xs muted">按意图复杂度动态路由</td></tr>
+                  <tr><td class="strong">长文分析与报告生成</td><td>deepseek-chat</td><td>qwen2.5:7b</td><td class="text-xs muted">超长上下文切换备用模型</td></tr>
+                  <tr><td class="strong">合同条款审查</td><td>deepseek-chat</td><td>qwen2.5:7b</td><td class="text-xs muted">高风险场景双模型交叉校验</td></tr>
+                  <tr><td class="strong">批量数据处理</td><td>qwen2.5:7b</td><td>deepseek-chat</td><td class="text-xs muted">成本优先，允许较高延迟</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- Prompt 管理 -->
+        <section class="tab-panel" data-tab-panel="prompts">
+          <section class="card table-card">
+            <div class="card-header">
+              <div class="card-title">Prompt 管理 <span class="sub">版本化与灰度发布</span></div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-neutral">共 4 个提示词</span>
+                <button class="btn btn-primary btn-sm" type="button" id="publishVersionBtn">
+                  <span data-icon="send" data-icon-size="14"></span>发布新版本
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>名称</th>
+                    <th>描述</th>
+                    <th style="width:90px">版本</th>
+                    <th style="width:88px">状态</th>
+                    <th style="width:90px">负责人</th>
+                    <th style="width:110px">更新时间</th>
+                    <th style="width:132px;text-align:right">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="promptRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- Agent 工具 -->
+        <section class="tab-panel" data-tab-panel="tools">
+          <section class="card table-card">
+            <div class="card-header">
+              <div class="card-title">Agent 工具 <span class="sub">点击行查看 JSON Schema 与调用日志</span></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table tool-table">
+                <thead>
+                  <tr>
+                    <th>工具名</th>
+                    <th>描述</th>
+                    <th style="width:100px">调用次数</th>
+                    <th style="width:190px">成功率</th>
+                    <th style="width:72px;text-align:right">启用</th>
+                  </tr>
+                </thead>
+                <tbody id="toolRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- MCP 连接器 -->
+        <section class="tab-panel" data-tab-panel="mcp">
+          <div class="mcp-grid" id="mcpGrid"></div>
+        </section>
+
+        <!-- RAG 流水线 -->
+        <section class="tab-panel" data-tab-panel="rag">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">RAG 流水线 <span class="sub">文档解析 → 混合检索 → 重排</span></div>
+              <button class="btn btn-secondary btn-sm" type="button" id="rebuildIndex">
+                <span data-icon="refresh" data-icon-size="14"></span>重建索引
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="rag-flow" id="ragFlow"></div>
+              <div class="rag-kv mt-4">
+                <div class="kv-row"><span>索引规模</span><b>128,640 chunks · 286 份文档</b></div>
+                <div class="kv-row"><span>Embedding 模型</span><b>bge-m3（1024 维）</b></div>
+                <div class="kv-row"><span>TopK</span><b>5（召回 14 条后重排）</b></div>
+                <div class="kv-row"><span>重排模型</span><b>bge-reranker-v2</b></div>
+                <div class="kv-row"><span>更新策略</span><b>增量实时 + 每日全量校验</b></div>
+                <div class="kv-row"><span>最近重建</span><b>今天 08:42 · 耗时 4 分 12 秒</b></div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js?v=20261208e"></script>
+  <script src="../assets/js/mock-data.js?v=20261209b"></script>
+  <script src="../assets/js/auth.js?v=20261208e"></script>
+  <script src="../assets/js/api.js?v=20261208e"></script>
+  <script src="../assets/js/ui.js?v=20261208e"></script>
+  <script src="../assets/js/theme.js?v=20261208e"></script>
+  <script src="../assets/js/i18n.js?v=20261209b"></script>
+  <script src="../assets/js/shell.js?v=20261208e"></script>
+  <script src="../assets/js/ai-platform.js?v=20261209a"></script>
+</body>
+</html>

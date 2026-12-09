@@ -1,0 +1,102 @@
+{{- $root := . -}}
+{{- $fullName := include "flowmind.fullname" $root -}}
+{{- $strategy := $root.Values.rollout.strategy -}}
+
+{{- if eq $strategy "blueGreen" }}
+---
+{{ include "flowmind.apiDeployment" (dict "root" $root "name" (printf "%s-api-blue" $fullName) "track" "blue" "replicas" $root.Values.blueGreen.blue.replicas "tag" ($root.Values.blueGreen.blue.imageTag | default $root.Values.image.tag)) }}
+---
+{{ include "flowmind.apiDeployment" (dict "root" $root "name" (printf "%s-api-green" $fullName) "track" "green" "replicas" $root.Values.blueGreen.green.replicas "tag" ($root.Values.blueGreen.green.imageTag | default $root.Values.image.tag)) }}
+{{- else }}
+---
+{{ include "flowmind.apiDeployment" (dict "root" $root "name" (printf "%s-api" $fullName) "track" "stable" "replicas" $root.Values.replicaCount.api "tag" $root.Values.image.tag) }}
+{{- if eq $strategy "canary" }}
+---
+{{ include "flowmind.apiDeployment" (dict "root" $root "name" (printf "%s-api-canary" $fullName) "track" "canary" "replicas" $root.Values.canary.replicas "tag" ($root.Values.canary.imageTag | default $root.Values.image.tag)) }}
+{{- end }}
+{{- end }}
+
+{{/*
+API Deployment 主体模板。
+参数：root=根上下文，name=Deployment 名称，track=流量轨道（blue/green/stable/canary），
+replicas=副本数，tag=镜像 tag。
+*/}}
+{{- define "flowmind.apiDeployment" -}}
+{{- $root := .root -}}
+{{- $fullName := include "flowmind.fullname" $root -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .name }}
+  labels:
+    {{- include "flowmind.labels" $root | nindent 4 }}
+    app.kubernetes.io/component: api
+    flowmind.io/track: {{ .track }}
+spec:
+  {{- if not $root.Values.hpa.enabled }}
+  replicas: {{ .replicas }}
+  {{- end }}
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      {{- include "flowmind.selectorLabels" $root | nindent 6 }}
+      flowmind.io/track: {{ .track }}
+  template:
+    metadata:
+      labels:
+        {{- include "flowmind.selectorLabels" $root | nindent 8 }}
+        app.kubernetes.io/component: api
+        flowmind.io/track: {{ .track }}
+      {{- if $root.Values.podAnnotations }}
+      annotations:
+        {{- toYaml $root.Values.podAnnotations | nindent 8 }}
+      {{- end }}
+    spec:
+      serviceAccountName: {{ include "flowmind.serviceAccountName" $root }}
+      terminationGracePeriodSeconds: 30
+      {{- if $root.Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml $root.Values.imagePullSecrets | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml $root.Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: api
+          image: {{ include "flowmind.image" (dict "root" $root "tag" .tag) | quote }}
+          imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ $root.Values.service.targetPort }}
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: {{ $fullName }}-config
+            - secretRef:
+                name: {{ $fullName }}-secret
+          resources:
+            {{- toYaml $root.Values.resources.api | nindent 12 }}
+          securityContext:
+            {{- toYaml $root.Values.securityContext | nindent 12 }}
+          startupProbe:
+            httpGet:
+              path: /api/health/live
+              port: http
+            periodSeconds: 5
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /api/health/live
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /api/health/ready
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+{{- end -}}

@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>流程中心 · 智流 FlowMind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='1.7'/%3E%3Ccircle cx='17' cy='7' r='1.7'/%3E%3Ccircle cx='12' cy='17' r='1.7'/%3E%3Cpath d='M8.7 7h6.6M8 8.6l3 6.8M16 8.6l-3 6.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="../assets/js/theme-init.js?v=20261208e"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/pages/workspace.css?v=20261209a" />
+  <link rel="stylesheet" href="../assets/css/pages/workflows.css?v=20261208e" />
+</head>
+<body data-shell="app" data-page="workflows" data-root="../">
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <div class="main">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">流程中心</h1>
+            <p class="page-subtitle">统一处理审批、填报与人工确认，AI 预审与 LangGraph 编排让流程更快更稳。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" type="button" id="newFlowBtn">
+              <span data-icon="plus" data-icon-size="16"></span>发起流程
+            </button>
+          </div>
+        </header>
+
+        <section class="stat-strip">
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-brand"><span data-icon="clipboard" data-icon-size="18"></span></span>
+            <div class="stat-tile-body">
+              <div class="stat-tile-label">待我处理</div>
+              <div class="stat-tile-value" id="statTodo">6<small>项</small></div>
+              <div class="stat-tile-foot">较昨日新增 2 项</div>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-info"><span data-icon="send" data-icon-size="18"></span></span>
+            <div class="stat-tile-body">
+              <div class="stat-tile-label">我发起的</div>
+              <div class="stat-tile-value">3<small>条</small></div>
+              <div class="stat-tile-foot">进行中 2 · 已完成 1</div>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-warning"><span data-icon="clock" data-icon-size="18"></span></span>
+            <div class="stat-tile-body">
+              <div class="stat-tile-label">平均处理时长</div>
+              <div class="stat-tile-value">2.4<small>h</small></div>
+              <div class="stat-tile-foot">较上月下降 1.2 小时</div>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-success"><span data-icon="check-circle" data-icon-size="18"></span></span>
+            <div class="stat-tile-body">
+              <div class="stat-tile-label">本月完成</div>
+              <div class="stat-tile-value">128<small>条</small></div>
+              <div class="stat-tile-foot">按时完成率 96.2%</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="page-toolbar">
+          <div class="tabs" id="wfTabs">
+            <button class="tab is-active" type="button" data-filter="pending">待我处理 <span class="count" data-count="pending">6</span></button>
+            <button class="tab" type="button" data-filter="initiated">我发起的 <span class="count" data-count="initiated">3</span></button>
+            <button class="tab" type="button" data-filter="done">已完成 <span class="count" data-count="done">3</span></button>
+            <button class="tab" type="button" data-filter="all">全部 <span class="count" data-count="all">9</span></button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="toolbar-search">
+            <span data-icon="search" data-icon-size="14"></span>
+            <input type="text" id="wfSearch" placeholder="搜索单号、标题或发起人" />
+          </div>
+          <select class="toolbar-select" id="wfType">
+            <option value="">全部类型</option>
+            <option value="费用报销">费用报销</option>
+            <option value="合同审批">合同审批</option>
+            <option value="采购申请">采购申请</option>
+            <option value="入职办理">入职办理</option>
+          </select>
+          <span class="toolbar-count" id="wfCount">共 6 条</span>
+        </div>
+
+        <section class="card table-card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:160px">单号</th>
+                  <th style="width:116px">类型</th>
+                  <th>标题</th>
+                  <th style="width:96px">发起人</th>
+                  <th style="width:120px">金额</th>
+                  <th style="width:108px">当前节点</th>
+                  <th style="width:118px">状态</th>
+                  <th style="width:112px">时间</th>
+                  <th style="width:74px;text-align:right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="wfRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js?v=20261208e"></script>
+  <script src="../assets/js/mock-data.js?v=20261209b"></script>
+  <script src="../assets/js/auth.js?v=20261208e"></script>
+  <script src="../assets/js/api.js?v=20261208e"></script>
+  <script src="../assets/js/ui.js?v=20261208e"></script>
+  <script src="../assets/js/theme.js?v=20261208e"></script>
+  <script src="../assets/js/i18n.js?v=20261209b"></script>
+  <script src="../assets/js/shell.js?v=20261208e"></script>
+  <script src="../assets/js/workflows.js?v=20261208e"></script>
+</body>
+</html>

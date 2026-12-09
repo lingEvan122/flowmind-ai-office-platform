@@ -1,0 +1,13 @@
+apiVersion: v2
+name: flowmind
+description: FlowMind AI 智能办公与企业流程自动化平台（FastAPI + RQ Worker）
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - fastapi
+  - ai
+  - workflow
+  - flowmind
+maintainers:
+  - name: FlowMind Team

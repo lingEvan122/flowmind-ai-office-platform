@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户与权限 · 智流 FlowMind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='1.7'/%3E%3Ccircle cx='17' cy='7' r='1.7'/%3E%3Ccircle cx='12' cy='17' r='1.7'/%3E%3Cpath d='M8.7 7h6.6M8 8.6l3 6.8M16 8.6l-3 6.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="../assets/js/theme-init.js?v=20261208e"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/pages/workspace.css?v=20261209a" />
+  <link rel="stylesheet" href="../assets/css/pages/users.css?v=20261208e" />
+</head>
+<body data-shell="app" data-page="users" data-root="../">
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <div class="main">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">用户与权限</h1>
+            <p class="page-subtitle">管理组织架构、账号角色与数据权限，统一控制平台访问范围。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" type="button" id="exportUsersBtn">
+              <span data-icon="download" data-icon-size="16"></span>导出
+            </button>
+            <button class="btn btn-primary" type="button" id="addUserBtn">
+              <span data-icon="plus" data-icon-size="16"></span>新增用户
+            </button>
+          </div>
+        </header>
+
+        <section class="stat-strip">
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-brand"><span data-icon="users" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">用户总数</div><div class="stat-tile-value">1,286<small>人</small></div><div class="stat-tile-foot">覆盖 9 个部门</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-success"><span data-icon="user-check" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">活跃用户</div><div class="stat-tile-value">1,042<small>人</small></div><div class="stat-tile-foot">近 30 天登录 81.0%</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-warning"><span data-icon="shield" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">角色</div><div class="stat-tile-value">6<small>个</small></div><div class="stat-tile-foot">含 1 个系统管理员</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-violet"><span data-icon="clock" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">待审批</div><div class="stat-tile-value">3<small>项</small></div><div class="stat-tile-foot">权限申请 2 · 账号 1</div></div>
+          </div>
+        </section>
+
+        <div class="split-nav">
+          <aside class="card u-org sticky-side">
+            <div class="u-org-head">
+              <div class="card-title">组织架构</div>
+              <span class="badge badge-neutral">9 个部门</span>
+            </div>
+            <div class="u-org-tree" id="orgTree"></div>
+            <div class="u-org-foot" id="orgFoot">当前：人力资源部 · 26 人</div>
+          </aside>
+
+          <section class="card u-main">
+            <div class="u-tabs-head">
+              <div class="tabs" id="userTabs">
+                <button class="tab is-active" type="button" data-tab="list">用户列表 <span class="count" id="userTabCount">2</span></button>
+                <button class="tab" type="button" data-tab="roles">角色权限</button>
+                <button class="tab" type="button" data-tab="deletion">注销申请 <span class="count" id="deletionTabCount">0</span></button>
+              </div>
+            </div>
+            <div class="u-pane" id="userPane"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js?v=20261208e"></script>
+  <script src="../assets/js/mock-data.js?v=20261209b"></script>
+  <script src="../assets/js/auth.js?v=20261208e"></script>
+  <script src="../assets/js/api.js?v=20261208e"></script>
+  <script src="../assets/js/ui.js?v=20261208e"></script>
+  <script src="../assets/js/theme.js?v=20261208e"></script>
+  <script src="../assets/js/i18n.js?v=20261209b"></script>
+  <script src="../assets/js/shell.js?v=20261208e"></script>
+  <script src="../assets/js/users.js?v=20261208e"></script>
+</body>
+</html>

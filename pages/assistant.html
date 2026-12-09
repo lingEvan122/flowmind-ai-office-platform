@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 助手 · 智流 FlowMind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='1.7'/%3E%3Ccircle cx='17' cy='7' r='1.7'/%3E%3Ccircle cx='12' cy='17' r='1.7'/%3E%3Cpath d='M8.7 7h6.6M8 8.6l3 6.8M16 8.6l-3 6.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="../assets/js/theme-init.js?v=20261208e"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/pages/assistant.css?v=20261208e" />
+</head>
+<body data-shell="app" data-page="assistant" data-root="../">
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <div class="main">
+      <div id="topbar-root"></div>
+
+      <main class="page-content assistant-page">
+        <div class="assistant-layout">
+          <!-- 会话列表 -->
+          <aside class="card chat-sidebar">
+            <div class="chat-sidebar-head">
+              <button class="btn btn-primary btn-block" type="button" id="newChatBtn">
+                <span data-icon="plus" data-icon-size="15"></span>新建对话
+              </button>
+              <div class="chat-search">
+                <span data-icon="search" data-icon-size="14"></span>
+                <input id="sessionSearch" type="text" placeholder="搜索历史对话" />
+              </div>
+            </div>
+            <div class="chat-sessions" id="sessionList"></div>
+            <div class="chat-sidebar-foot">
+              <span class="agent-status"><span class="dot dot-success dot-pulse"></span>deepseek-chat 在线</span>
+              <button class="section-link" type="button" id="manageKb">知识库</button>
+            </div>
+          </aside>
+
+          <!-- 对话主区 -->
+          <section class="card chat-main">
+            <header class="chat-head">
+              <div style="min-width:0">
+                <div class="chat-title" id="chatTitle">Q4 人力成本分析与月报</div>
+                <div class="chat-sub">
+                  <span class="dot dot-success"></span>
+                  已连接 12 个知识库 · 3 个 MCP 服务 · 追踪已开启
+                </div>
+              </div>
+              <div class="chat-head-actions">
+                <button class="icon-btn only-mobile" type="button" data-history aria-label="历史对话">
+                  <span data-icon="message-square" data-icon-size="17"></span>
+                </button>
+                <button class="model-pill" type="button" id="modelBtn">
+                  <span class="dot dot-brand"></span>
+                  <span class="model-text">DeepSeek-Chat</span>
+                  <span data-icon="chevron-down" data-icon-size="12"></span>
+                </button>
+                <button class="icon-btn" type="button" id="chatMore" aria-label="更多">
+                  <span data-icon="more-horizontal" data-icon-size="17"></span>
+                </button>
+              </div>
+            </header>
+
+            <div class="chat-scroll" id="chatScroll">
+              <div class="chat-stream" id="chatStream"></div>
+            </div>
+
+            <div class="chat-composer">
+              <div class="composer-attachments" id="attachments"></div>
+              <div class="composer-box">
+                <textarea id="chatInput" rows="1" placeholder="输入问题，或粘贴文档内容…"></textarea>
+                <div class="composer-tools">
+                  <button class="composer-icon" type="button" id="attachBtn" title="添加附件">
+                    <span data-icon="paperclip" data-icon-size="16"></span>
+                  </button>
+                  <button class="composer-chip" type="button" id="kbChip">
+                    <span data-icon="book-open" data-icon-size="13"></span>
+                    <span class="chip-label">知识库：人力资源</span>
+                    <span data-icon="chevron-down" data-icon-size="11"></span>
+                  </button>
+                  <button class="composer-chip" type="button" id="toolChip">
+                    <span data-icon="wrench" data-icon-size="13"></span>
+                    <span class="chip-label">工具：自动选择</span>
+                    <span data-icon="chevron-down" data-icon-size="11"></span>
+                  </button>
+                  <span class="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+                  <button class="send-btn" type="button" id="sendBtn" disabled aria-label="发送">
+                    <span data-icon="send" data-icon-size="15"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="composer-note">AI 生成内容可能存在偏差，重要信息请核对引用来源。</div>
+            </div>
+          </section>
+
+          <!-- 上下文面板 -->
+          <aside class="card context-panel">
+            <div class="context-tabs" id="contextTabs">
+              <button class="context-tab is-active" type="button" data-ctx="sources">来源 <span class="count" id="srcCount">3</span></button>
+              <button class="context-tab" type="button" data-ctx="tools">工具 <span class="count">3</span></button>
+              <button class="context-tab" type="button" data-ctx="session">会话</button>
+            </div>
+            <div class="context-body">
+              <div data-ctx-panel="sources" id="sourcesPanel"></div>
+              <div data-ctx-panel="tools" id="toolsPanel" class="hidden"></div>
+              <div data-ctx-panel="session" id="sessionPanel" class="hidden"></div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js?v=20261208e"></script>
+  <script src="../assets/js/mock-data.js?v=20261209b"></script>
+  <script src="../assets/js/auth.js?v=20261208e"></script>
+  <script src="../assets/js/api.js?v=20261208e"></script>
+  <script src="../assets/js/ui.js?v=20261208e"></script>
+  <script src="../assets/js/theme.js?v=20261208e"></script>
+  <script src="../assets/js/i18n.js?v=20261209b"></script>
+  <script src="../assets/js/shell.js?v=20261208e"></script>
+  <script src="../assets/js/assistant.js?v=20261209b"></script>
+</body>
+</html>

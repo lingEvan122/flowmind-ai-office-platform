@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工作台 · 智流 FlowMind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='1.7'/%3E%3Ccircle cx='17' cy='7' r='1.7'/%3E%3Ccircle cx='12' cy='17' r='1.7'/%3E%3Cpath d='M8.7 7h6.6M8 8.6l3 6.8M16 8.6l-3 6.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="../assets/js/theme-init.js?v=20261208e"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/pages/dashboard.css?v=20261208e" />
+</head>
+<body data-shell="app" data-page="dashboard" data-root="../">
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <div class="main">
+      <div id="topbar-root"></div>
+
+      <main class="page-content dashboard">
+        <header class="page-header">
+          <div>
+            <div class="dash-hello">
+              <h1 class="page-title" id="greeting">早上好，林晓</h1>
+              <span class="dash-date">
+                <span data-icon="calendar" data-icon-size="12"></span>
+                12 月 7 日 周一 · 人力资源部
+              </span>
+            </div>
+            <p class="page-subtitle" id="pageSubtitle">今天有 6 项待办需要处理，AI 已为你准备好 3 份材料。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" type="button" data-upload>
+              <span data-icon="upload" data-icon-size="16"></span>上传文档
+            </button>
+            <button class="btn btn-primary" type="button" data-new-flow>
+              <span data-icon="plus" data-icon-size="16"></span>发起流程
+            </button>
+          </div>
+        </header>
+
+        <section class="ai-hero">
+          <div class="ai-hero-main">
+            <span class="ai-hero-badge">
+              <span data-icon="sparkles" data-icon-size="13"></span>
+              FlowMind Copilot · 在线
+            </span>
+            <h2>把今天的工作，交给 AI 先做一遍</h2>
+            <p class="ai-hero-sub">已连接 12 个知识库、42 个 Agent 工具与 3 个企业系统。输入问题，或从常用任务开始。</p>
+            <div class="ai-focus">
+              <span class="dot dot-warning"></span>
+              <b>今日焦点</b>
+              <span>合同审批 1 项高风险 · 王思远入职材料待确认 · 6 项待办</span>
+            </div>
+
+            <form class="ai-input" id="aiQuickForm">
+              <span data-icon="sparkles" data-icon-size="17"></span>
+              <input id="aiQuickInput" type="text" autocomplete="off"
+                placeholder="例如：帮我分析 Q4 人力成本，并生成 11 月月报" />
+              <button class="ai-send" type="submit" aria-label="发送">
+                <span data-icon="send" data-icon-size="16"></span>
+              </button>
+            </form>
+
+            <div class="ai-chips">
+              <button type="button" data-q="帮我分析 Q4 人力成本变化，并生成本月人力成本月报">生成本月月报</button>
+              <button type="button" data-q="查一下我今年还有几天年假，并帮我发起下周三的调休申请">查询年假余额</button>
+              <button type="button" data-q="帮我审查这份云服务年度合同的付款与续约条款">审查合同条款</button>
+              <button type="button" data-q="总结昨天的人力资源周例会，生成会议纪要">总结会议纪要</button>
+            </div>
+          </div>
+
+          <div class="ai-hero-side">
+            <div class="ai-ring">
+              <div class="ai-ring-inner"><strong>64%</strong><span>本月用量</span></div>
+            </div>
+            <div>
+              <div class="ai-side-head">AI 今日已完成 18 项任务，为你节省约 3.6 小时</div>
+              <div class="ai-side-meta">
+                <span><i></i>知识库 12 个</span>
+                <span><i></i>Agent 工具 42 个</span>
+                <span><i></i>MCP 连接 3 个</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="kpi-grid" id="kpiGrid"></section>
+
+        <div class="dash-grid">
+          <div class="dash-main">
+            <section class="card todo-card">
+              <div class="card-header">
+                <div class="tabs" id="todoTabs">
+                  <button class="tab is-active" type="button" data-tab="pending">待我处理 <span class="count" id="pendingCount">6</span></button>
+                  <button class="tab" type="button" data-tab="mine">我发起的 <span class="count">3</span></button>
+                  <button class="tab" type="button" data-tab="done">已完成 <span class="count">5</span></button>
+                </div>
+                <a class="section-link" href="workflows.html">全部流程 <span data-icon="arrow-right" data-icon-size="13"></span></a>
+              </div>
+              <div class="todo-list" id="todoList"></div>
+            </section>
+
+            <div class="dash-row">
+              <section class="card chart-card">
+                <div class="card-header">
+                  <div class="card-title">流程效率趋势 <span class="sub">近 7 天</span></div>
+                  <span class="badge badge-success">平均 2.4h</span>
+                </div>
+                <div class="card-body">
+                  <div class="chart-box" id="flowChart"></div>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-header">
+                  <div class="card-title">最近报告</div>
+                  <a class="section-link" href="reports.html">全部 <span data-icon="arrow-right" data-icon-size="13"></span></a>
+                </div>
+                <div class="report-list" id="reportList"></div>
+              </section>
+            </div>
+          </div>
+
+          <aside class="dash-side">
+            <section class="card insight-card">
+              <div class="card-header">
+                <div class="card-title">AI 洞察 <span class="badge badge-brand">2</span></div>
+                <a class="section-link" href="analytics.html">更多</a>
+              </div>
+              <div class="insight-list" id="insightList"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">今日日程 <span class="sub">3 项</span></div>
+                <button class="icon-btn btn-sm" type="button" data-calendar aria-label="同步日程">
+                  <span data-icon="calendar" data-icon-size="16"></span>
+                </button>
+              </div>
+              <div class="schedule-list" id="scheduleList"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">团队动态</div>
+                <button class="section-link" type="button" data-feed-more>更多</button>
+              </div>
+              <div class="feed-list" id="feedList"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/vendor/echarts.min.js?v=20261208e"></script>
+  <script src="../assets/js/icons.js?v=20261208e"></script>
+  <script src="../assets/js/mock-data.js?v=20261209b"></script>
+  <script src="../assets/js/auth.js?v=20261208e"></script>
+  <script src="../assets/js/api.js?v=20261208e"></script>
+  <script src="../assets/js/ui.js?v=20261208e"></script>
+  <script src="../assets/js/theme.js?v=20261208e"></script>
+  <script src="../assets/js/i18n.js?v=20261209b"></script>
+  <script src="../assets/js/shell.js?v=20261208e"></script>
+  <script src="../assets/js/charts.js?v=20261208e"></script>
+  <script src="../assets/js/dashboard.js?v=20261208e"></script>
+</body>
+</html>

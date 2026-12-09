@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文档中心 · 智流 FlowMind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='1.7'/%3E%3Ccircle cx='17' cy='7' r='1.7'/%3E%3Ccircle cx='12' cy='17' r='1.7'/%3E%3Cpath d='M8.7 7h6.6M8 8.6l3 6.8M16 8.6l-3 6.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="../assets/js/theme-init.js?v=20261208e"></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261208e" />
+  <link rel="stylesheet" href="../assets/css/pages/workspace.css?v=20261209a" />
+</head>
+<body data-shell="app" data-page="documents" data-root="../">
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <div class="main">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">文档中心</h1>
+            <p class="page-subtitle">统一管理企业知识资产，自动解析 Excel、Word、PDF 并进入 RAG 检索链路。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" type="button" id="newFolderBtn">
+              <span data-icon="folder" data-icon-size="16"></span>新建文件夹
+            </button>
+            <button class="btn btn-primary" type="button" id="uploadBtn">
+              <span data-icon="upload" data-icon-size="16"></span>上传文档
+            </button>
+          </div>
+        </header>
+
+        <section class="stat-strip">
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-brand"><span data-icon="file-text" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">文档总数</div><div class="stat-tile-value">286<small>份</small></div><div class="stat-tile-foot">本月新增 24 份</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-success"><span data-icon="check-circle" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">已完成解析</div><div class="stat-tile-value">272<small>份</small></div><div class="stat-tile-foot">解析成功率 95.1%</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-warning"><span data-icon="refresh" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">解析中</div><div class="stat-tile-value">6<small>份</small></div><div class="stat-tile-foot">平均耗时 42 秒</div></div>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-icon tone-violet"><span data-icon="layers" data-icon-size="18"></span></span>
+            <div class="stat-tile-body"><div class="stat-tile-label">知识切片</div><div class="stat-tile-value">6,240<small>chunks</small></div><div class="stat-tile-foot">覆盖 12 个知识库</div></div>
+          </div>
+        </section>
+
+        <div class="page-toolbar">
+          <div class="tabs" id="docTabs">
+            <button class="tab is-active" type="button" data-filter="all">全部 <span class="count" id="countAll">6</span></button>
+            <button class="tab" type="button" data-filter="parsed">已解析</button>
+            <button class="tab" type="button" data-filter="parsing">解析中</button>
+            <button class="tab" type="button" data-filter="pending">待解析</button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="toolbar-search">
+            <span data-icon="search" data-icon-size="14"></span>
+            <input type="text" id="docSearch" placeholder="搜索文档名称" />
+          </div>
+          <select class="toolbar-select" id="docType">
+            <option value="">全部类型</option>
+            <option value="pdf">PDF</option>
+            <option value="word">Word</option>
+            <option value="excel">Excel</option>
+          </select>
+          <select class="toolbar-select" id="docKb">
+            <option value="">全部知识库</option>
+          </select>
+          <span class="toolbar-count" id="docCount">共 6 份</span>
+        </div>
+
+        <section class="card table-card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:38px"><input type="checkbox" class="row-check" id="checkAll" /></th>
+                  <th>文档名称</th>
+                  <th>所属知识库</th>
+                  <th>大小 / 页数</th>
+                  <th>切片</th>
+                  <th>更新</th>
+                  <th>解析状态</th>
+                  <th style="text-align:right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="docRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js?v=20261208e"></script>
+  <script src="../assets/js/mock-data.js?v=20261209b"></script>
+  <script src="../assets/js/auth.js?v=20261208e"></script>
+  <script src="../assets/js/api.js?v=20261208e"></script>
+  <script src="../assets/js/ui.js?v=20261208e"></script>
+  <script src="../assets/js/theme.js?v=20261208e"></script>
+  <script src="../assets/js/i18n.js?v=20261209b"></script>
+  <script src="../assets/js/shell.js?v=20261208e"></script>
+  <script src="../assets/js/documents.js?v=20261208e"></script>
+</body>
+</html>

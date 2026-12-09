@@ -1,0 +1,88 @@
+{
+  "uid": "flowmind-overview",
+  "title": "FlowMind 运行监控",
+  "tags": ["flowmind", "demo"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "请求量 QPS（5m）",
+      "id": 1,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "flowmind-prom" },
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "sum(rate(flowmind_requests_total[5m]))", "legendFormat": "QPS" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "错误率（5m）",
+      "id": 2,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "flowmind-prom" },
+      "fieldConfig": {
+        "defaults": { "unit": "percentunit", "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "orange", "value": 0.03 }, { "color": "red", "value": 0.05 }] } },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(flowmind_errors_total[5m])) / clamp_min(sum(rate(flowmind_requests_total[5m])), 0.001)",
+          "legendFormat": "错误率"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "平均响应延迟",
+      "id": 3,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "flowmind-prom" },
+      "fieldConfig": { "defaults": { "unit": "ms" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "flowmind_request_latency_ms_avg", "legendFormat": "平均延迟" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "异步任务队列",
+      "id": 4,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "flowmind-prom" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "flowmind_jobs_queued", "legendFormat": "排队中" },
+        { "refId": "B", "expr": "flowmind_jobs_running", "legendFormat": "执行中" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "任务成功 / 失败",
+      "id": 5,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "flowmind-prom" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "flowmind_jobs_success_total", "legendFormat": "成功" },
+        { "refId": "B", "expr": "flowmind_jobs_failed_total", "legendFormat": "失败" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "AI 调用与 Token 消耗",
+      "id": 6,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "flowmind-prom" },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false } },
+      "targets": [
+        { "refId": "A", "expr": "flowmind_chat_total", "legendFormat": "对话次数" },
+        { "refId": "B", "expr": "flowmind_ai_tokens_total", "legendFormat": "Token 数" }
+      ]
+    }
+  ]
+}
